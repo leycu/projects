@@ -1,0 +1,14 @@
+partdown 3
+part "Shelter bar" {
+  material "Pine" (density: 480 kg/m3)
+  color "#d9b27c"
+  bought
+  designation "1x2 lumber, 19 x 38 mm"
+  param w = 19 mm in 15..45 mm "Thickness"
+  param h = 38 mm in 30..95 mm "Height"
+  param l = 260 mm in 100..600 mm "Length shown"
+  // Eased corners, as on the real lumber
+  sketch s on yz { outline = rect(w, h, center: [w / 2, h / 2], corner: 1.5 mm) }
+  bar = extrude(s, l, both: true)
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

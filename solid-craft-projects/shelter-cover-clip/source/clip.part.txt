@@ -1,0 +1,43 @@
+partdown 3
+part "Snap clip" {
+  material "PETG"
+  color "#d9822b"
+  made by print(walls: 5, infill: 100)
+
+  param bar_w = 19 mm in 15..45 mm "Bar thickness"
+  param bar_h = 38 mm in 30..95 mm "Bar height"
+  param cover = 0.8 mm in 0..3 mm "Room for the plastic, two layers"
+  param long = 35 mm in 8..60 mm "Clip length along the bar"
+  param t = 3.2 mm in 2.4..5 mm "Spring leg thickness"
+  param floor_t = 4 mm in 3..7 mm "Floor thickness"
+  param hook = 5.5 mm in 3..8 mm "Hook reach over the bar"
+  param heel = 8 mm in 5..14 mm "Height of the inside heel"
+  param rib = 1.4 mm in 0..2.5 mm "Grip rib height"
+
+  // Inside faces, measured from the bar's outer bottom corner
+  let leg = -0.5 mm - cover / 2
+  let base = -0.3 mm
+  let back = bar_w + 0.5 mm
+  let top = bar_h + cover - 0.3 mm
+
+  // Side view: spring leg outside, floor below, short heel inside, hook and finger tab on top
+  sketch profile on yz {
+    body = polygon([
+      [leg - t, base - floor_t], [leg - t, top + 7 mm], [leg - t - 3.5 mm, top + 17 mm], [leg - 1.2 mm, top + 18.5 mm],
+      [leg + 0.6 mm, top + 12 mm], [hook, top + 2.6 mm], [hook, top + 1 mm], [leg, top],
+      [leg, base], [back, base], [back, base + heel * 0.6], [back + 1.6 mm, base + heel], [back + 3.6 mm, base + heel], [back + 3.6 mm, base - floor_t]],
+      corner: [5 mm, 6 mm, 1.2 mm, 1.2 mm, 3 mm, 0.8 mm, 0.6 mm, 1 mm, 1.5 mm, 1 mm, 1 mm, 0.8 mm, 0.8 mm, 4 mm])
+    // Two round ribs press the plastic onto the outer face of the bar
+    ribs = repeat(circle(r: 2 mm), at: [[leg - 2 mm + rib, bar_h * 0.45], [leg - 2 mm + rib, bar_h * 0.8]])
+    outline = body + ribs
+  }
+  clip = extrude(profile, long, both: true)
+
+  // Soft ends, so no sharp edge cuts the cover and the first layer cannot flare into the grip
+  soft_ends = chamfer(edges(clip.start + clip.end, clip.sides), 0.5 mm)
+
+  // why: printed lying on its side, so layers follow the J and bending never pulls them apart
+  frame print_bed = place(clip.start, at: [0, 0])
+  // The ribs rest on the bar's outer face
+  frame corner = place(origin: [0, leg + rib, 0], z: [0, 0, 1])
+}

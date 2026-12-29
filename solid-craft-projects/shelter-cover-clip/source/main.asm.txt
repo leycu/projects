@@ -1,0 +1,7 @@
+partdown 3
+assembly "Shelter cover snap clip" {
+  use bar = part("bar.part")
+  use clip = part("clip.part", bar_w: bar.w, bar_h: bar.h)
+  // The clip pushes up from below until its hook snaps over the bar's top edge
+  joint push_up = prismatic(bar.corner, clip.corner, limit: -65..0 mm, at: 0 mm, same_way: true)
+}
