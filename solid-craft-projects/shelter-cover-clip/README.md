@@ -2,6 +2,7 @@
 
 J-shaped clip that holds a clear plastic cover onto a 19 × 38 mm (1×2) wooden bar.
 It pushes up from below, its hook snaps over the bar's top outer edge, and pulling the tab outward releases it.
+Two pointed teeth in the upper half of the outer face press the plastic onto the wood, so the cover can stop halfway down the bar.
 Wind lifting the cover pulls the hook upward against the floor of the clip, instead of prying it open.
 
 ![Clip on the bar](preview.png)
@@ -10,8 +11,9 @@ Editable, interactive model: https://claude.ai/artifact/U8nvYuZ9h6Doq1D3KTP73t (
 
 | File | Use |
 |---|---|
-| `test-slice-38mm.stl` | Print this first: a 10 mm slice to check the fit |
-| `clip-standard-38mm.3mf` / `.stl` | The clip, 35 mm long, about 17 g |
+| `clip-standard-38mm.3mf` / `.stl` | One clip, 35 mm long, about 20 g. Print one first and pull-test it |
+| `clip-standard-38mm-plate-of-10.3mf` / `.stl` | Ten clips in one print, about 194 g, laid out for a 260 × 260 mm bed |
+| `test-slice-38mm.stl` | A 10 mm slice, for a quick fit check |
 | `clip-loose-39mm.stl` | 1 mm taller, if the slice won't latch over the plastic |
 | `clip-standard-38mm.step` | For editing in CAD |
 | `source/` | Parametric source (Partdown, used by the interactive model) |
@@ -24,22 +26,29 @@ Editable, interactive model: https://claude.ai/artifact/U8nvYuZ9h6Doq1D3KTP73t (
 
 ## Fitting
 
-1. Pull the cover snug over the bar and down its outer face.
+1. Pull the cover snug over the bar and down its outer face, at least 20 mm, so it passes both teeth.
 2. Put the short heel behind the bar from below, with the tall leg outside, over the plastic.
 3. Push up until the hook clicks over the top edge. Pulling the tab outward a little makes it easier and stops the plastic riding up.
-4. To remove, pull the tab outward about 7 mm and slide the clip down.
+4. To remove, pull the tab outward about 7 mm (a firm pull) and slide the clip down.
 
 - Space clips about 20 cm apart, with one close to each corner. Skip spots where a post or crossbar blocks the inside or underside.
 - Where the cover hangs below the bar as a curtain, either tuck it under the bar with the clip,
   or cut a 40 mm slit just below the bar for the clip's floor. Tape the slit's ends so it can't tear further.
 
-## Estimates (simulated, not yet printed or tested)
+## Estimates for version 2 (simulated, not yet printed)
 
-| Check | Result |
-|---|---|
-| Lift of 40 N (4 kg) per clip, 10 h total at 40 °C | about 5.8× strength margin (goal 2×), 2.8 mm movement (limit 3 mm) |
-| Push to snap on | about 45 N (4.5 kg) |
-| Pull on the tab to release | under 20 N (2 kg) |
-| Hard 25 N pull on the tab | rough estimate 2.1× margin for a typical print, but a poorly bonded print could crack |
+| Check | Version 1 | Version 2 |
+|---|---|---|
+| Force pressing the plastic onto the bar's face | about 1 N | about 11 N |
+| Lift of 40 N (4 kg) per clip, 10 h total at 40 °C, goal 2× and under 3 mm | 5.8×, 2.8 mm | 5.3×, 2.9 mm |
+| The same lift plus the teeth pressing, goal 2× | not tested | 2.6× |
+| Push to snap on | about 45 N (4.5 kg) | about 48 N (5 kg) |
+| Hard 25 N pull on the tab, goal 1.5× | rough 2.1× | rough 1.9×, but a poorly bonded print could crack |
 
-Sizes were read from photos of a ruler, so check them against the test slice.
+The press relaxes over time, to very roughly half, as plastic does under constant bending.
+The slip force of the cover itself was not simulated.
+
+## Versions
+
+- **1**: two round ribs. Printed: fits and snaps well, but the cover slipped under a hard pull.
+- **2**: two pointed teeth, both in the upper half of the bar, pressed on harder. Longer hook with an easier ramp.

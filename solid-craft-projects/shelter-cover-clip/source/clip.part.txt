@@ -8,11 +8,11 @@ part "Snap clip" {
   param bar_h = 38 mm in 30..95 mm "Bar height"
   param cover = 0.8 mm in 0..3 mm "Room for the plastic, two layers"
   param long = 35 mm in 8..60 mm "Clip length along the bar"
-  param t = 3.2 mm in 2.4..5 mm "Spring leg thickness"
+  param t = 3.35 mm in 2.4..5 mm "Spring leg thickness"
   param floor_t = 4 mm in 3..7 mm "Floor thickness"
-  param hook = 5.5 mm in 3..8 mm "Hook reach over the bar"
+  param hook = 6.6 mm in 3..10 mm "Hook reach over the bar"
   param heel = 8 mm in 5..14 mm "Height of the inside heel"
-  param rib = 1.4 mm in 0..2.5 mm "Grip rib height"
+  param bite = 2 mm in 0..3 mm "How hard the teeth press"
 
   // Inside faces, measured from the bar's outer bottom corner
   let leg = -0.5 mm - cover / 2
@@ -23,13 +23,15 @@ part "Snap clip" {
   // Side view: spring leg outside, floor below, short heel inside, hook and finger tab on top
   sketch profile on yz {
     body = polygon([
-      [leg - t, base - floor_t], [leg - t, top + 7 mm], [leg - t - 3.5 mm, top + 17 mm], [leg - 1.2 mm, top + 18.5 mm],
-      [leg + 0.6 mm, top + 12 mm], [hook, top + 2.6 mm], [hook, top + 1 mm], [leg, top],
+      [leg - t, base - floor_t], [leg - t, top + 9 mm], [leg - t - 3.5 mm, top + 20 mm], [leg - 1.2 mm, top + 21.5 mm],
+      [leg + 0.6 mm, top + 15 mm], [hook - 2.6 mm, top + 9.6 mm], [hook, top + 2.6 mm], [hook, top + 1 mm], [leg, top],
       [leg, base], [back, base], [back, base + heel * 0.6], [back + 1.6 mm, base + heel], [back + 3.6 mm, base + heel], [back + 3.6 mm, base - floor_t]],
-      corner: [5 mm, 6 mm, 1.2 mm, 1.2 mm, 3 mm, 0.8 mm, 0.6 mm, 1 mm, 1.5 mm, 1 mm, 1 mm, 0.8 mm, 0.8 mm, 4 mm])
-    // Two round ribs press the plastic onto the outer face of the bar
-    ribs = repeat(circle(r: 2 mm), at: [[leg - 2 mm + rib, bar_h * 0.45], [leg - 2 mm + rib, bar_h * 0.8]])
-    outline = body + ribs
+      corner: [5 mm, 6 mm, 1.2 mm, 1.2 mm, 2 mm, 6 mm, 0.8 mm, 0.6 mm, 1 mm, 1.5 mm, 1 mm, 1 mm, 0.8 mm, 0.8 mm, 4 mm])
+    // Two pointed teeth in the bar's upper half, so a cover that stops halfway is still caught.
+    // Flat underneath to stop the cover pulling up and out, sloped above so the clip slides on
+    tooth_top = polygon([[leg - 1 mm, bar_h - 7.4 mm], [bite, bar_h - 6.5 mm], [leg - 1 mm, bar_h + 0.2 mm]], corner: [0 mm, 0.3 mm, 0 mm])
+    tooth_low = polygon([[leg - 1 mm, bar_h - 14.9 mm], [bite - 0.5 mm, bar_h - 14 mm], [leg - 1 mm, bar_h - 7.3 mm]], corner: [0 mm, 0.3 mm, 0 mm])
+    outline = body + tooth_top + tooth_low
   }
   clip = extrude(profile, long, both: true)
 
@@ -38,6 +40,7 @@ part "Snap clip" {
 
   // why: printed lying on its side, so layers follow the J and bending never pulls them apart
   frame print_bed = place(clip.start, at: [0, 0])
-  // The ribs rest on the bar's outer face
-  frame corner = place(origin: [0, leg + rib, 0], z: [0, 0, 1])
+  // The bar's outer bottom corner. The teeth are drawn unbent, so they cut into the bar here:
+  // on the real bar the leg springs outward by that much, and that is the grip
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1])
 }
