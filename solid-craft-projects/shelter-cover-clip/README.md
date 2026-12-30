@@ -35,7 +35,10 @@ Editable, interactive model: https://claude.ai/artifact/U8nvYuZ9h6Doq1D3KTP73t (
 - Where the cover hangs below the bar as a curtain, either tuck it under the bar with the clip,
   or cut a 40 mm slit just below the bar for the clip's floor. Tape the slit's ends so it can't tear further.
 
-## Estimates for version 3 (simulated, not yet printed)
+## Estimates for version 3
+
+One clip has been printed in PETG and pull-tested by hand: it seats well and the cover held under a hard pull.
+The figures below are simulated, not measured. It has not been tested outdoors in wind yet.
 
 | Check | Version 1 | Version 3 |
 |---|---|---|
@@ -54,4 +57,4 @@ The slip force of the cover itself was not simulated.
 
 - **1**: two round ribs. Printed: fits and snaps well, but the cover slipped under a hard pull.
 - **2**: two pointed teeth, both in the upper half of the bar, pressed on harder. Longer hook with an easier ramp.
-- **3**: hook reaches 1.4 mm further over the bar. The leg is thicker at its root and upper half, so the longer hook still snaps on by hand and resists wind.
+- **3**: hook reaches 1.4 mm further over the bar. The leg is thicker at its root and upper half, so the longer hook still snaps on by hand and resists wind. Printed: feels stronger, and the cover held under a hard pull.
