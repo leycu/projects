@@ -8,9 +8,10 @@ part "Snap clip" {
   param bar_h = 38 mm in 30..95 mm "Bar height"
   param cover = 0.8 mm in 0..3 mm "Room for the plastic, two layers"
   param long = 35 mm in 8..60 mm "Clip length along the bar"
-  param t = 3.35 mm in 2.4..5 mm "Spring leg thickness"
+  param t = 3 mm in 2.4..5 mm "Spring leg thickness"
+  param upper = 5 mm in 2.4..8 mm "Leg thickness, upper half"
   param floor_t = 4 mm in 3..7 mm "Floor thickness"
-  param hook = 6.6 mm in 3..10 mm "Hook reach over the bar"
+  param hook = 8 mm in 3..10 mm "Hook reach over the bar"
   param heel = 8 mm in 5..14 mm "Height of the inside heel"
   param bite = 2 mm in 0..3 mm "How hard the teeth press"
 
@@ -21,12 +22,13 @@ part "Snap clip" {
   let top = bar_h + cover - 0.3 mm
 
   // Side view: spring leg outside, floor below, short heel inside, hook and finger tab on top
+  // The leg is thick at its root and upper half and thinner between, so it bends there and resists wind
   sketch profile on yz {
     body = polygon([
-      [leg - t, base - floor_t], [leg - t, top + 9 mm], [leg - t - 3.5 mm, top + 20 mm], [leg - 1.2 mm, top + 21.5 mm],
-      [leg + 0.6 mm, top + 15 mm], [hook - 2.6 mm, top + 9.6 mm], [hook, top + 2.6 mm], [hook, top + 1 mm], [leg, top],
-      [leg, base], [back, base], [back, base + heel * 0.6], [back + 1.6 mm, base + heel], [back + 3.6 mm, base + heel], [back + 3.6 mm, base - floor_t]],
-      corner: [5 mm, 6 mm, 1.2 mm, 1.2 mm, 2 mm, 6 mm, 0.8 mm, 0.6 mm, 1 mm, 1.5 mm, 1 mm, 1 mm, 0.8 mm, 0.8 mm, 4 mm])
+      [leg - t - 0.9 mm, base - floor_t], [leg - t, bar_h * 0.3], [leg - t, bar_h * 0.45], [leg - upper, bar_h * 0.6], [leg - upper, top + 13 mm], [leg - upper - 2.5 mm, top + 24 mm], [leg - 1.2 mm, top + 25.5 mm],
+      [leg + 0.6 mm, top + 19 mm], [hook - 2.4 mm, top + 14.4 mm], [hook, top + 3.4 mm], [hook, top + 1 mm], [leg, top],
+      [leg, base], [back, base], [back, base + heel * 0.6], [back + 1.6 mm, base + heel], [back + 5.6 mm, base + heel], [back + 5.6 mm, base - floor_t]],
+      corner: [5 mm, 20 mm, 8 mm, 10 mm, 6 mm, 1.2 mm, 1.2 mm, 2 mm, 6 mm, 0.8 mm, 1.4 mm, 1 mm, 2.2 mm, 2 mm, 1 mm, 0.8 mm, 0.8 mm, 4 mm])
     // Two pointed teeth in the bar's upper half, so a cover that stops halfway is still caught.
     // Flat underneath to stop the cover pulling up and out, sloped above so the clip slides on
     tooth_top = polygon([[leg - 1 mm, bar_h - 7.4 mm], [bite, bar_h - 6.5 mm], [leg - 1 mm, bar_h + 0.2 mm]], corner: [0 mm, 0.3 mm, 0 mm])
