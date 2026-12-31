@@ -59,7 +59,7 @@ Trim off rotten or crumbly ends first, and leave out sticks that then come up sh
    Push each into its corner from inside the frame until it sits fully over both sticks, drill right through from the inside, and push in the long pegs. Keep your hand clear of the far side.
 6. **Tie every corner to a tent peg**, with cord through the hole in the connector's web. The frame weighs only about 1.9 kg and nothing else holds it down in wind.
    Push the feet a few centimetres into the soil too. A leg whose foot can't slide takes a knock far better.
-7. Lay the cover over, and push the clips up from below until the hook clicks over the stick, On the long sides, put one between each brace and its corner and two in the middle. On the short sides, put two between the braces.
+7. Lay the cover over, and push the clips up from below until the hook clicks over the stick. On the long sides, put one between each brace and its corner and two in the middle. On the short sides, put two between the braces.
    Where the cover hangs below the stick, cut a 40 mm slit for the clip and tape the slit's ends.
 
 To take it apart: pull the clip's tab outward and slide it down; twist and pull the pegs, then pull the sticks out.
