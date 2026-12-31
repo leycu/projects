@@ -2,74 +2,74 @@ partdown 3
 part "Funnel" {
   material "PETG"
   color "#4f8f68"
-  made by print(walls: 5, infill: 100)
+  made by print(walls: 3, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
-  param across = 110 mm in 105..160 mm "Width of the flange"
+  param across = 76 mm in 72..130 mm "Width of the flange"
   param sheet = 0.4 mm in 0.2..1 mm "Thickness of your plastic sheet"
-  param bore = 18 mm in 17..22 mm "Drain bore"
-  param slope = 12 deg in 8..15 deg "Slope of the grip"
-  param rim = 2 mm in 1.2..3 mm "Thickness at the rim"
+  param bore = 14 mm in 13..16 mm "Drain bore"
+  param slope = 9 deg in 4..12 deg "Slope of the grip"
+  param rim = 1.6 mm in 1.4..3 mm "Thickness at the rim"
 
   // Sizes that the other parts share
   let r = across / 2
-  let screw_d = 34 mm
+  let screw_d = 26 mm
   let screw_r = screw_d / 2
-  let pitch = 4 mm
-  let depth = 1.5 mm
-  let nut_h = 9 mm
+  let pitch = 3 mm
+  let depth = 1.1 mm
+  let nut_h = 6 mm
   let drop = (r - screw_r) * tan(slope)
-  let seat_z = -drop - 6.6 mm
+  // why: a deep cone where the spout starts, or the nut could crack it there when overtightened
+  let root = 6 mm
+  let seat_z = -drop - 8 mm
   // why: these heights let the elbow and locknut threads line up with the spout as drawn
-  let elbow_z = seat_z - 19.3 mm
-  let end_z = seat_z - 35 mm
-  let mouth = bore / 2 + 6 mm
-  // Two grip rings, by their radius
-  let ring_a = r - 11 mm
-  let ring_b = r - 25 mm
+  let elbow_z = seat_z - 2 * nut_h - 1.2 mm
+  let end_z = elbow_z - 4 * pitch
+  let mouth = bore / 2 + 3 mm
+  // The grip ring, by its radius
+  let ring_a = r - 10 mm
   let under = formula(x, is: -(r - x) * tan(slope))
 
-  // why: at least 5 mm thick where it meets the spout, or a hard-tightened nut could crack it there
+  // why: kept thick where it meets the spout, or a hard-tightened nut could crack it there
   // The small cone at the top of the spout spreads the load there, and centers the dish
   // Flat on top, so it prints upside down with no supports. Underneath, a shallow cone that the sheet lies against
   sketch section on xz {
-    half = polygon([[mouth, rim], [r, rim], [r, 0], [screw_r + 4 mm, under(screw_r + 4 mm)], [screw_r, under(screw_r + 4 mm) - 4 mm], [screw_r, end_z], [bore / 2, end_z], [bore / 2, rim - 6 mm]])
+    half = polygon([[mouth, rim], [r, rim], [r, 0], [screw_r + root, under(screw_r + root)], [screw_r, under(screw_r + root) - root], [screw_r, end_z], [bore / 2, end_z], [bore / 2, rim - 3 mm]], corner: [0 mm, 0 mm, 0 mm, 3 mm, 2 mm, 0 mm, 0 mm, 2 mm])
   }
   body = revolve(section, axis: y)
 
-  // Twelve sloped channels let the water in almost level with the sheet, and under any leaf
+  // Six sloped channels let the water in almost level with the sheet, and under any leaf
   sketch channel_plan on xz {
-    channel = polygon([[r + 2 mm, 0.9 mm], [r + 2 mm, rim + 5 mm], [bore / 2 + 1 mm, rim + 5 mm], [bore / 2 + 1 mm, rim - 3.2 mm], [r - 2 mm, 0.8 mm]])
+    channel = polygon([[r + 2 mm, 0.9 mm], [r + 2 mm, rim + 5 mm], [bore / 2 + 1 mm, rim + 5 mm], [bore / 2 + 1 mm, rim - 1.4 mm], [r - 2 mm, 0.8 mm]])
   }
-  channel = cut(channel_plan, depth: 6 mm, both: true)
-  channels = spin(channel, count: 12, about: z)
+  channel = cut(channel_plan, depth: 8 mm, both: true)
+  channels = spin(channel, count: 6, about: z)
 
   // Keeps leaves out of the hose. Any gap here is narrower than the hose barb's bore
   sketch grille_plan on xy(rim) {
     hub = circle(d: 8 mm)
-    ring = circle(d: 25 mm) - circle(d: 21 mm)
-    inner = turn(spin(rect(10 mm, 2 mm, center: [7.5 mm, 0]), count: 6), 15 deg)
-    outer = turn(spin(rect(mouth - 9 mm, 2 mm, center: [mouth / 2 + 6.5 mm, 0]), count: 12), 15 deg)
-    grille = hub + ring + inner + outer
+    spokes = turn(spin(rect(mouth, 2 mm, center: [mouth / 2 + 0.8 mm, 0]), count: 6), 30 deg)
+    grille = hub + spokes
   }
-  grille = extrude(grille_plan, 2.4 mm, down: true)
+  grille = extrude(grille_plan, 2 mm, down: true)
 
-  // Two rings push the sheet into grooves in the clamp, so it can't slide out
+  // A ring pushes the sheet into a groove in the clamp, so it can't slide out
   sketch ring_plan on xz {
     a = polygon([[ring_a - 1.3 mm, under(ring_a) + 0.4 mm], [ring_a - 0.5 mm, under(ring_a) - 1 mm], [ring_a + 0.5 mm, under(ring_a) - 1 mm], [ring_a + 1.3 mm, under(ring_a) + 0.4 mm]], corner: [0 mm, 0.4 mm, 0.4 mm, 0 mm])
-    b = move(a, by: [ring_b - ring_a, under(ring_b) - under(ring_a)])
-    rings = a + b
   }
   rings = revolve(ring_plan, axis: y)
 
   // Lead-in, so the nuts start easily
-  lead = chamfer(edges(body.side(half.edge[5]), body.side(half.edge[4])), 1.6 mm)
+  lead = chamfer(edges(body.side(half.edge[5]), body.side(half.edge[4])), 1.3 mm)
   // why: coarse with 45 degree sides, so it prints cleanly and turns by hand when dirty
-  turns = thread(body.side(half.edge[4]), pitch: pitch, depth: depth, angle: 90 deg, root: 0.5 mm, length: end_z * -1 + seat_z + 1.5 mm, from: body.side(half.edge[5]))
+  turns = thread(body.side(half.edge[4]), pitch: pitch, depth: depth, angle: 90 deg, root: 0.5 mm, length: end_z * -1 + seat_z + 1 mm, from: body.side(half.edge[5]))
 
+  // why: these turns put the drawn threads midway in each other
+  let turn_a = 360 deg * (seat_z - nut_h - end_z) / pitch - 236 deg
+  let turn_b = 360 deg * (elbow_z - end_z) / pitch - 236 deg
   frame print_bed = place(body.side(half.edge[0]), at: [0, 0])
   frame datum_top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame nut_seats = place(origin: [0, 0, seat_z - nut_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seats = place(origin: [0, 0, seat_z - nut_h], z: [0, 0, 1], x: [cos(turn_a), sin(turn_a), 0])
   frame elbow_seat = place(origin: [0, 0, elbow_z], z: [0, 0, 1], x: [1, 0, 0])
-  frame lock_seat = place(origin: [0, 0, elbow_z], z: [0, 0, 1], x: [cos(153 deg), sin(153 deg), 0])
+  frame lock_seat = place(origin: [0, 0, elbow_z], z: [0, 0, 1], x: [cos(turn_b), sin(turn_b), 0])
 }

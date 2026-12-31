@@ -15,25 +15,28 @@ Interactive model, rain simulation and step-by-step assembly: https://claude.ai/
 | `rain-drain.step` | The whole assembly, for editing in CAD |
 | `source/` | Parametric source (Partdown, used by the interactive model) |
 
-Sized for a 0.4 mm sheet and a hose 19 mm (3/4 in) inside. The funnel is 110 mm across.
+Sized for a 0.4 mm sheet and a hose 19 mm (3/4 in) inside. The funnel is 76 mm across.
+
+This is the slim version 2, for a small puddle. Its parts don't fit version 1, which was 110 mm across with a wider spout and a 44 mm hole.
 
 ## Printing (PETG, 0.4 mm nozzle)
 
-About 174 g in total, no supports.
+About 69 g in total and 3 h on a Creality Hi at 0.24 mm layers (version 1: 174 g, 8 h), as estimated by PrusaSlicer. No supports.
+A 4 mm brim on the elbow helps it stay put.
 
 | Part | Walls | Infill |
 |---|---|---|
-| Funnel | 5 | 100% |
-| Clamp dish | 4 | 25% |
-| Nuts (2) | 4 | 30% |
-| Elbow | 5 | 40% |
+| Funnel | 3 | 100% |
+| Clamp dish | 2 | 15% |
+| Nuts (2) | 3 | 15% |
+| Elbow | 4 | 40% |
 
 **Print the funnel and one nut first**, and check that the nut turns all the way up the spout by hand before cutting the plastic.
 If it binds, raise "Thread gap" on the nut and elbow in the model.
 
 ## Fitting
 
-1. Find the lowest point of the cover, where water pools, at least 10 cm from any wood. Cut a smooth, round 44 mm hole there.
+1. Find the lowest point of the cover, where water pools, at least 10 cm from any wood. Cut a smooth, round 40 mm hole there.
 2. Drop the funnel in from above. From below, slide the dish on, dished side up, and tighten the first nut **by hand only**.
 3. Run the second nut up near the first. Screw the elbow on at least three turns, then turn it back less than one turn to aim it.
 4. Turn the second nut down against the elbow to lock it.
@@ -47,8 +50,8 @@ Nothing has been printed or tested in real rain yet. These are simulated.
 | Check | Result |
 |---|---|
 | 6 kg pull on the hose fitting for 1 hour at 40 °C, goal 2× | 2.3× |
-| Nut clamping with 25 kg for 30 days at 40 °C, goal 2× | 2.0×, only just |
-| 350 ml poured onto the funnel at 50 ml/s | None spilled, 338 ml had reached the bucket when the run ended |
+| Nut clamping with 25 kg for 30 days at 40 °C, goal 2× | 2.1×, only just |
+| 350 ml poured onto the funnel at 50 ml/s | None spilled, 349 ml had reached the bucket when the run ended |
 
 Not tested: how watertight the clamp and threads are, and whether the plastic tears at the hole in wind.
 A few drips at the clamp are possible.

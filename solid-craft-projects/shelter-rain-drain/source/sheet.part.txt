@@ -5,24 +5,21 @@ part "Your plastic sheet" {
   bought
   designation "The cover you already have"
   param t = 0.4 mm in 0.2..1 mm "Thickness"
-  param r = 55 mm in 52.5..80 mm "Radius of the flange"
-  param slope = 12 deg in 8..15 deg "Slope of the grip"
-  param hole_d = 44 mm in 42..50 mm "Hole to cut"
+  param r = 38 mm in 36..65 mm "Radius of the flange"
+  param slope = 9 deg in 4..12 deg "Slope of the grip"
+  param hole_d = 40 mm in 39..44 mm "Hole to cut"
   param shown = 105 mm in 80..200 mm "Radius shown"
 
   let under = formula(x, is: -(r - x) * tan(slope))
   let down = t / cos(slope)
-  let ra = r - 11 mm
-  let rb = r - 25 mm
+  let ra = r - 10 mm
 
   // Follows the funnel's cone, then rises gently outside it as a sagging cover does
   sketch section on xz {
     strip = polygon([[hole_d / 2, under(hole_d / 2)], [r + 1 mm, under(r + 1 mm)], [shown, 6 mm], [shown, 6 mm - t], [r + 1 mm, under(r + 1 mm) - down], [hole_d / 2, under(hole_d / 2) - down]])
     fold = polygon([[ra - 1.8 mm, under(ra - 1.8 mm) - 0.1 mm], [ra - 0.6 mm - t / 2, under(ra) - 1 mm - t], [ra + 0.6 mm + t / 2, under(ra) - 1 mm - t], [ra + 1.8 mm, under(ra + 1.8 mm) - 0.1 mm]])
     peak = polygon([[ra - 1.3 mm, under(ra) + 0.4 mm], [ra - 0.5 mm, under(ra) - 1 mm], [ra + 0.5 mm, under(ra) - 1 mm], [ra + 1.3 mm, under(ra) + 0.4 mm]])
-    fold_b = move(fold, by: [rb - ra, under(rb) - under(ra)])
-    peak_b = move(peak, by: [rb - ra, under(rb) - under(ra)])
-    outline = strip + fold + fold_b - peak - peak_b
+    outline = strip + fold - peak
   }
   film = revolve(section, axis: y)
   frame datum_top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
