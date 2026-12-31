@@ -4,12 +4,23 @@ assembly "Mini plant shelter" {
   param width = 914 mm in 200..914 mm "Width, whole long top sticks"
   param deep = 440 mm in 200..914 mm "Depth, short top sticks"
   param tall = 440 mm in 150..914 mm "Leg sticks"
+  param brace = 220 mm in 150..300 mm "Diagonal braces"
 
   use corners = part("connector.part", copies: 4, stick: stick)
-  use long_sticks = part("stick.part", copies: 2, side: stick, hole_at: corners.peg_at - corners.seat, length: width, far: 1)
-  use short_sticks = part("stick.part", copies: 2, side: stick, hole_at: corners.peg_at - corners.seat, length: deep, far: 1)
-  use legs = part("stick.part", copies: 4, side: stick, hole_at: corners.peg_at - corners.seat, length: tall)
+  use brace_ends = part("brace_connector.part", copies: 8, stick: stick)
+
+  // From the corner's middle to the middle of each brace connector, along the top stick and down the leg
+  let reach = (brace + 2 * brace_ends.foot) * sqrt(0.5)
+  let brace_at = reach - corners.out / 2 - corners.seat
+
+  use long_sticks = part("stick.part", copies: 2, side: stick, hole_at: corners.peg_at - corners.seat, length: width, role: 1, brace_at: brace_at)
+  use short_sticks = part("stick.part", copies: 2, side: stick, hole_at: corners.peg_at - corners.seat, length: deep)
+  // The legs come in two kinds: the brace's hole is on the same side as the corner's, or on the next
+  use legs = part("stick.part", copies: 2, side: stick, hole_at: corners.peg_at - corners.seat, length: tall, role: 2, brace_at: brace_at)
+  use other_legs = part("stick.part", copies: 2, side: stick, hole_at: corners.peg_at - corners.seat, length: tall, role: 3, brace_at: brace_at)
+  use braces = part("stick.part", copies: 4, side: stick, hole_at: brace_ends.peg_at, length: brace, role: 4)
   use pegs = part("peg.part", copies: 12)
+  use brace_pegs = part("peg.part", copies: 16)
   use clips = part("clip.part", copies: 12, stick: stick)
 
   // Outside size of the frame at the connectors
@@ -36,9 +47,9 @@ assembly "Mini plant shelter" {
   joint left_stick = fixed(corners[0].socket_x, short_sticks[0].low, same_way: true)
   joint right_stick = fixed(corners[2].socket_x, short_sticks[1].low, same_way: true)
   joint leg_fl = fixed(corners[0].socket_z, legs[0].low, same_way: true)
-  joint leg_fr = fixed(corners[1].socket_z, legs[1].low, same_way: true)
-  joint leg_br = fixed(corners[2].socket_z, legs[2].low, same_way: true)
-  joint leg_bl = fixed(corners[3].socket_z, legs[3].low, same_way: true)
+  joint leg_fr = fixed(corners[1].socket_z, other_legs[0].low, same_way: true)
+  joint leg_br = fixed(corners[2].socket_z, legs[1].low, same_way: true)
+  joint leg_bl = fixed(corners[3].socket_z, other_legs[1].low, same_way: true)
 
   // One peg locks each stick end
   joint peg_0x = fixed(corners[0].peg_place_x, pegs[0].seat, same_way: true)
@@ -54,23 +65,65 @@ assembly "Mini plant shelter" {
   joint peg_3y = fixed(corners[3].peg_place_y, pegs[10].seat, same_way: true)
   joint peg_3z = fixed(corners[3].peg_place_z, pegs[11].seat, same_way: true)
 
+  // Diagonal braces between the long top sticks and the legs. Both saddles open toward the corner,
+  // so a finished brace drops onto a frame that already stands
+  let mx = ox - corners.out / 2
+  let my = oy - corners.out / 2
+  let mz = oz - corners.out / 2
+  frame brace_top_fl = place(origin: [-mx + reach, -my, mz], z: [0, 0, -1], x: [-1, 0, 0])
+  joint saddle_top_fl = fixed(brace_top_fl, brace_ends[0].saddle, same_way: true)
+  frame brace_leg_fl = place(origin: [-mx, -my, mz - reach], z: [1, 0, 0], x: [0, 0, 1])
+  joint saddle_leg_fl = fixed(brace_leg_fl, brace_ends[1].saddle, same_way: true)
+  joint brace_fl = fixed(brace_ends[0].seat_a, braces[0].low, same_way: true)
+  joint brace_peg_0 = fixed(brace_ends[0].stick_peg_a, brace_pegs[0].seat, same_way: true)
+  joint brace_peg_1 = fixed(brace_ends[0].brace_peg_a, brace_pegs[1].seat, same_way: true)
+  joint brace_peg_2 = fixed(brace_ends[1].stick_peg_b, brace_pegs[2].seat, same_way: true)
+  joint brace_peg_3 = fixed(brace_ends[1].brace_peg_b, brace_pegs[3].seat, same_way: true)
+  frame brace_top_fr = place(origin: [mx - reach, -my, mz], z: [0, 0, -1], x: [1, 0, 0])
+  joint saddle_top_fr = fixed(brace_top_fr, brace_ends[2].saddle, same_way: true)
+  frame brace_leg_fr = place(origin: [mx, -my, mz - reach], z: [-1, 0, 0], x: [0, 0, 1])
+  joint saddle_leg_fr = fixed(brace_leg_fr, brace_ends[3].saddle, same_way: true)
+  joint brace_fr = fixed(brace_ends[2].seat_b, braces[1].low, same_way: true)
+  joint brace_peg_4 = fixed(brace_ends[2].stick_peg_b, brace_pegs[4].seat, same_way: true)
+  joint brace_peg_5 = fixed(brace_ends[2].brace_peg_b, brace_pegs[5].seat, same_way: true)
+  joint brace_peg_6 = fixed(brace_ends[3].stick_peg_a, brace_pegs[6].seat, same_way: true)
+  joint brace_peg_7 = fixed(brace_ends[3].brace_peg_a, brace_pegs[7].seat, same_way: true)
+  frame brace_top_br = place(origin: [mx - reach, my, mz], z: [0, 0, -1], x: [1, 0, 0])
+  joint saddle_top_br = fixed(brace_top_br, brace_ends[4].saddle, same_way: true)
+  frame brace_leg_br = place(origin: [mx, my, mz - reach], z: [-1, 0, 0], x: [0, 0, 1])
+  joint saddle_leg_br = fixed(brace_leg_br, brace_ends[5].saddle, same_way: true)
+  joint brace_br = fixed(brace_ends[4].seat_a, braces[2].low, same_way: true)
+  joint brace_peg_8 = fixed(brace_ends[4].stick_peg_a, brace_pegs[8].seat, same_way: true)
+  joint brace_peg_9 = fixed(brace_ends[4].brace_peg_a, brace_pegs[9].seat, same_way: true)
+  joint brace_peg_10 = fixed(brace_ends[5].stick_peg_b, brace_pegs[10].seat, same_way: true)
+  joint brace_peg_11 = fixed(brace_ends[5].brace_peg_b, brace_pegs[11].seat, same_way: true)
+  frame brace_top_bl = place(origin: [-mx + reach, my, mz], z: [0, 0, -1], x: [-1, 0, 0])
+  joint saddle_top_bl = fixed(brace_top_bl, brace_ends[6].saddle, same_way: true)
+  frame brace_leg_bl = place(origin: [-mx, my, mz - reach], z: [1, 0, 0], x: [0, 0, 1])
+  joint saddle_leg_bl = fixed(brace_leg_bl, brace_ends[7].saddle, same_way: true)
+  joint brace_bl = fixed(brace_ends[6].seat_b, braces[3].low, same_way: true)
+  joint brace_peg_12 = fixed(brace_ends[6].stick_peg_b, brace_pegs[12].seat, same_way: true)
+  joint brace_peg_13 = fixed(brace_ends[6].brace_peg_b, brace_pegs[13].seat, same_way: true)
+  joint brace_peg_14 = fixed(brace_ends[7].stick_peg_a, brace_pegs[14].seat, same_way: true)
+  joint brace_peg_15 = fixed(brace_ends[7].brace_peg_a, brace_pegs[15].seat, same_way: true)
+
   // Clips push up from below until the hook snaps over the stick's top edge.
-  // Four on each long side and two on each short side, about 22 cm apart; they slide to anywhere on the stick
-  frame spot_0 = place(origin: [-0.36 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
+  // Four on each long side and two on each short side, 22 to 25 cm apart, clear of the braces; they slide to anywhere on the stick
+  frame spot_0 = place(origin: [-0.395 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
   joint push_0 = prismatic(spot_0, clips[0].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
   frame spot_1 = place(origin: [-0.12 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
   joint push_1 = prismatic(spot_1, clips[1].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
   frame spot_2 = place(origin: [0.12 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
   joint push_2 = prismatic(spot_2, clips[2].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
-  frame spot_3 = place(origin: [0.36 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
+  frame spot_3 = place(origin: [0.395 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
   joint push_3 = prismatic(spot_3, clips[3].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
-  frame spot_4 = place(origin: [-0.36 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
+  frame spot_4 = place(origin: [-0.395 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
   joint push_4 = prismatic(spot_4, clips[4].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
   frame spot_5 = place(origin: [-0.12 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
   joint push_5 = prismatic(spot_5, clips[5].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
   frame spot_6 = place(origin: [0.12 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
   joint push_6 = prismatic(spot_6, clips[6].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
-  frame spot_7 = place(origin: [0.36 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
+  frame spot_7 = place(origin: [0.395 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
   joint push_7 = prismatic(spot_7, clips[7].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
   frame spot_8 = place(origin: [-(ox - corners.wall), -0.25 * deep, oz - mid_far - stick / 2], z: [0, 0, 1], x: [0, -1, 0])
   joint push_8 = prismatic(spot_8, clips[8].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
