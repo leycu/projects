@@ -1,0 +1,43 @@
+partdown 3
+part "Cover clip" {
+  material "PETG"
+  color "#d9822b"
+  made by print(walls: 5, infill: 100, supports: false)
+
+  param stick = 12.7 mm in 10..20 mm "Stick thickness"
+  param cover = 0.8 mm in 0..2 mm "Room for the plastic, two layers"
+  param long = 30 mm in 8..60 mm "Clip length along the stick"
+  param t = 2.2 mm in 1.6..3.5 mm "Spring leg thickness"
+  param floor_t = 2.6 mm in 2..5 mm "Floor thickness"
+  param hook = 3 mm in 2..5 mm "Hook reach over the stick"
+  param bite = 0.6 mm in 0..1.2 mm "How hard the teeth press"
+
+  // Inside faces, measured from the stick's outer bottom edge
+  let leg = -0.5 mm - cover / 2
+  let base = -0.3 mm
+  let back = stick + 0.6 mm
+  let top = stick + cover + 0.1 mm
+
+  // Side view: spring leg outside, floor below, short heel inside, hook and finger tab on top
+  sketch profile on yz {
+    body = polygon([
+      [leg - t, base - floor_t], [leg - t, top + 4 mm], [leg - t - 2.6 mm, top + 13 mm], [leg - t - 0.4 mm, top + 14 mm],
+      [leg + 0.2 mm, top + 6.8 mm], [hook, top + 2.2 mm], [hook, top + 0.6 mm], [leg, top],
+      [leg, base], [back, base], [back, base + 3.4 mm], [back + 1.2 mm, base + 5.6 mm], [back + 3.6 mm, base + 5.6 mm], [back + 3.6 mm, base - floor_t]],
+      corner: [3 mm, 6 mm, 1 mm, 1 mm, 5 mm, 0.6 mm, 0.4 mm, 0.6 mm, 1.4 mm, 1.2 mm, 1 mm, 0.8 mm, 0.8 mm, 3 mm])
+    // Two pointed teeth, flat underneath to stop the cover pulling up and out, sloped above so the clip slides on
+    tooth_top = polygon([[leg - 0.6 mm, stick - 3.2 mm], [bite, stick - 2.6 mm], [leg - 0.6 mm, stick + 0.4 mm]], corner: [0 mm, 0.2 mm, 0 mm])
+    tooth_low = polygon([[leg - 0.6 mm, stick - 7.4 mm], [bite - 0.4 mm, stick - 6.8 mm], [leg - 0.6 mm, stick - 4 mm]], corner: [0 mm, 0.2 mm, 0 mm])
+    outline = body + tooth_top + tooth_low
+  }
+  clip = extrude(profile, long, both: true)
+
+  // Soft ends, so no sharp edge cuts the cover and the first layer cannot flare into the grip
+  soft_ends = chamfer(edges(clip.start + clip.end, clip.sides), 0.4 mm)
+
+  // why: printed lying on its side, so layers follow the J and bending never pulls them apart
+  frame print_bed = place(clip.start, at: [0, 0])
+  // The stick's outer bottom edge. The teeth are drawn unbent, so they cut into the stick here:
+  // on the real stick the leg springs outward by that much, and that is the grip
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

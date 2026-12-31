@@ -1,0 +1,83 @@
+partdown 3
+assembly "Mini plant shelter" {
+  param stick = 12.7 mm in 10..20 mm "Stick thickness"
+  param width = 914 mm in 200..914 mm "Width, whole long top sticks"
+  param deep = 440 mm in 200..914 mm "Depth, short top sticks"
+  param tall = 440 mm in 150..914 mm "Leg sticks"
+
+  use corners = part("connector.part", copies: 4, stick: stick)
+  use long_sticks = part("stick.part", copies: 2, side: stick, hole_at: corners.peg_at - corners.seat, length: width, far: 1)
+  use short_sticks = part("stick.part", copies: 2, side: stick, hole_at: corners.peg_at - corners.seat, length: deep, far: 1)
+  use legs = part("stick.part", copies: 4, side: stick, hole_at: corners.peg_at - corners.seat, length: tall)
+  use pegs = part("peg.part", copies: 12)
+  use clips = part("clip.part", copies: 12, stick: stick)
+
+  // Outside size of the frame at the connectors
+  let ox = width / 2 + corners.out + corners.seat
+  let oy = deep / 2 + corners.out + corners.seat
+  let oz = tall + corners.out + corners.seat
+  // Middle of a stick, seen from the outer face of its connector
+  let mid_near = corners.wall + stick / 2
+  let mid_far = corners.out / 2
+
+  // The same connector in all four corners: turned, never mirrored
+  frame at_fl = place(origin: [-ox, -oy, oz], z: [0, 0, -1], x: [0, 1, 0])
+  joint corner_fl = fixed(at_fl, corners[0].corner, same_way: true)
+  frame at_fr = place(origin: [ox, -oy, oz], z: [0, 0, -1], x: [-1, 0, 0])
+  joint corner_fr = fixed(at_fr, corners[1].corner, same_way: true)
+  frame at_br = place(origin: [ox, oy, oz], z: [0, 0, -1], x: [0, -1, 0])
+  joint corner_br = fixed(at_br, corners[2].corner, same_way: true)
+  frame at_bl = place(origin: [-ox, oy, oz], z: [0, 0, -1], x: [1, 0, 0])
+  joint corner_bl = fixed(at_bl, corners[3].corner, same_way: true)
+
+  // Sticks pushed to the bottom of their sockets
+  joint front_stick = fixed(corners[0].socket_y, long_sticks[0].low, same_way: true)
+  joint back_stick = fixed(corners[2].socket_y, long_sticks[1].low, same_way: true)
+  joint left_stick = fixed(corners[0].socket_x, short_sticks[0].low, same_way: true)
+  joint right_stick = fixed(corners[2].socket_x, short_sticks[1].low, same_way: true)
+  joint leg_fl = fixed(corners[0].socket_z, legs[0].low, same_way: true)
+  joint leg_fr = fixed(corners[1].socket_z, legs[1].low, same_way: true)
+  joint leg_br = fixed(corners[2].socket_z, legs[2].low, same_way: true)
+  joint leg_bl = fixed(corners[3].socket_z, legs[3].low, same_way: true)
+
+  // One peg locks each stick end
+  joint peg_0x = fixed(corners[0].peg_place_x, pegs[0].seat, same_way: true)
+  joint peg_0y = fixed(corners[0].peg_place_y, pegs[1].seat, same_way: true)
+  joint peg_0z = fixed(corners[0].peg_place_z, pegs[2].seat, same_way: true)
+  joint peg_1x = fixed(corners[1].peg_place_x, pegs[3].seat, same_way: true)
+  joint peg_1y = fixed(corners[1].peg_place_y, pegs[4].seat, same_way: true)
+  joint peg_1z = fixed(corners[1].peg_place_z, pegs[5].seat, same_way: true)
+  joint peg_2x = fixed(corners[2].peg_place_x, pegs[6].seat, same_way: true)
+  joint peg_2y = fixed(corners[2].peg_place_y, pegs[7].seat, same_way: true)
+  joint peg_2z = fixed(corners[2].peg_place_z, pegs[8].seat, same_way: true)
+  joint peg_3x = fixed(corners[3].peg_place_x, pegs[9].seat, same_way: true)
+  joint peg_3y = fixed(corners[3].peg_place_y, pegs[10].seat, same_way: true)
+  joint peg_3z = fixed(corners[3].peg_place_z, pegs[11].seat, same_way: true)
+
+  // Clips push up from below until the hook snaps over the stick's top edge.
+  // Four on each long side and two on each short side, about 22 cm apart; they slide to anywhere on the stick
+  frame spot_0 = place(origin: [-0.36 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
+  joint push_0 = prismatic(spot_0, clips[0].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_1 = place(origin: [-0.12 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
+  joint push_1 = prismatic(spot_1, clips[1].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_2 = place(origin: [0.12 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
+  joint push_2 = prismatic(spot_2, clips[2].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_3 = place(origin: [0.36 * width, -(oy - mid_far + stick / 2), oz - corners.wall - stick], z: [0, 0, 1], x: [1, 0, 0])
+  joint push_3 = prismatic(spot_3, clips[3].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_4 = place(origin: [-0.36 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
+  joint push_4 = prismatic(spot_4, clips[4].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_5 = place(origin: [-0.12 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
+  joint push_5 = prismatic(spot_5, clips[5].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_6 = place(origin: [0.12 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
+  joint push_6 = prismatic(spot_6, clips[6].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_7 = place(origin: [0.36 * width, oy - mid_far + stick / 2, oz - corners.wall - stick], z: [0, 0, 1], x: [-1, 0, 0])
+  joint push_7 = prismatic(spot_7, clips[7].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_8 = place(origin: [-(ox - corners.wall), -0.25 * deep, oz - mid_far - stick / 2], z: [0, 0, 1], x: [0, -1, 0])
+  joint push_8 = prismatic(spot_8, clips[8].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_9 = place(origin: [-(ox - corners.wall), 0.25 * deep, oz - mid_far - stick / 2], z: [0, 0, 1], x: [0, -1, 0])
+  joint push_9 = prismatic(spot_9, clips[9].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_10 = place(origin: [ox - corners.wall, -0.25 * deep, oz - mid_far - stick / 2], z: [0, 0, 1], x: [0, 1, 0])
+  joint push_10 = prismatic(spot_10, clips[10].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+  frame spot_11 = place(origin: [ox - corners.wall, 0.25 * deep, oz - mid_far - stick / 2], z: [0, 0, 1], x: [0, 1, 0])
+  joint push_11 = prismatic(spot_11, clips[11].corner, limit: -20..0 mm, at: 0 mm, same_way: true)
+}

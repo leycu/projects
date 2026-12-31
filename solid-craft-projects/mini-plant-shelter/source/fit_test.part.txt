@@ -1,0 +1,18 @@
+partdown 3
+part "Fit test" {
+  use connector = part("connector.part")
+  material "PETG"
+  color "#4f7f5b"
+  made by print(walls: 5, infill: 100, supports: false)
+  // One short socket, open at both ends, with the connector's own hole and peg hole
+  param tall = 20 mm in 16..45 mm "Height"
+  let out = connector.out
+  sketch plan on xy {
+    s = rect(out, out, corner: 2.5 mm) - rect(connector.bore, connector.bore, corner: 1 mm)
+  }
+  ring = extrude(plan, tall)
+  way_in = chamfer(edges(ring.start + ring.end, ring.sides), 0.8 mm)
+  frame peg_place = place(origin: [out / 2, 0, tall / 2], z: [1, 0, 0], x: [0, 0, 1])
+  peg = hole(peg_place, at: [0, 0], d: connector.peg_d, depth: connector.wall, draft: connector.taper)
+  frame print_bed = place(ring.start, at: [0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Pine stick" {
+  material "Pine" (density: 480 kg/m3)
+  color "#d9b27c"
+  bought
+  designation "Waddell 1/2 in square pine, {length:mm} long"
+  param side = 12.7 mm in 10..20 mm "Stick thickness"
+  param length = 440 mm in 60..914 mm "Length"
+  param far: count = 0 in 0..1 "Peg hole at the far end too"
+  param hole_at = 23 mm in 10..30 mm "Peg hole, from the end"
+  sketch section on xy { outline = rect(side, side, corner: 0.6 mm) }
+  stick = extrude(section, length)
+  // Drilled in place, through the hole in the connector's wall
+  let deep = 9 mm
+  near_hole = hole(stick.right, at: [0, hole_at], d: 0.25 inch, depth: deep)
+  far_hole = hole(stick.back, at: [0, [hole_at, length - hole_at][far]], d: 0.25 inch, depth: [0.02 mm, deep][far])
+  frame low = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
