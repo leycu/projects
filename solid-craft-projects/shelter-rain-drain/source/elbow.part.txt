@@ -1,0 +1,51 @@
+partdown 3
+part "Outlet elbow" {
+  use funnel = part("funnel.part")
+  material "PETG"
+  color "#4f8f68"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param hose = 19 mm in 16..25 mm "Inside of your hose"
+  param barb = 26 mm in 20..40 mm "Length inside the hose"
+  param play = 0.4 mm in 0.2..0.7 mm "Thread gap, each side"
+
+  let minor = funnel.screw_r - funnel.depth + play
+  let major = funnel.screw_r + play
+  let outer = major + 3.6 mm
+  let duct = hose / 2 - 2 mm
+  let tube_r = hose / 2 + 3.2 mm
+  let corner_z = -18.5 mm - (outer - tube_r) - 5 mm
+  let out = 8 mm
+
+  // Socket, narrowing at 45 degrees into the outlet
+  sketch shell_plan on xz {
+    half = polygon([[0, 0], [outer, 0], [outer, -18.5 mm], [tube_r - 1 mm, -18.5 mm - (outer - tube_r + 1 mm)], [0, -18.5 mm - (outer - tube_r + 1 mm)]], corner: [0 mm, 1 mm, 5 mm, 0 mm, 0 mm])
+  }
+  socket = revolve(shell_plan, axis: y)
+  // why: 45 degrees down and out, not level, so no water stays in it and it prints with no supports
+  outlet = tube(along: [[0, 0, -20 mm], [0, 0, corner_z], [0, -out, corner_z - out]], d: 2 * tube_r, bend: 14 mm)
+
+  // Three soft ridges hold the hose, and the shoulder stops it
+  frame along_outlet = place(origin: [0, -out, corner_z - out], z: [1, 0, 0], x: [0, -1, -1])
+  let h = hose / 2
+  let s = barb / 3.25
+  sketch barb_plan on along_outlet {
+    half = polygon([[-1 mm, 0], [-1 mm, h], [barb - 3 * s, h], [barb - 3 * s, h + 0.9 mm], [barb - 2 * s, h], [barb - 2 * s, h + 0.9 mm], [barb - s, h], [barb - s, h + 0.9 mm], [barb, h - 0.4 mm], [barb, 0]])
+  }
+  barbs = revolve(barb_plan, axis: x)
+
+  // The duct falls all the way, so it drains dry
+  duct_cut = cut(along: [[0, 0, -20 mm], [0, 0, corner_z], [0, -out - barb, corner_z - out - barb]], d: 2 * duct, bend: 14 mm)
+  bore = hole(socket.top, at: [0, 0], d: 2 * minor, depth: 19 mm)
+  lead = chamfer(edges(socket.top, bore.wall), 1.6 mm)
+  turns = thread(bore.wall, pitch: funnel.pitch, depth: funnel.depth, angle: 90 deg, root: 0.5 mm, length: 14 mm, from: socket.top)
+  // Room below the thread, so the spout never bottoms out, then a 45 degree funnel into the duct
+  sketch well_plan on xz {
+    half = polygon([[0, -14 mm], [major, -14 mm], [major, -17.5 mm], [duct, -17.5 mm - (major - duct)], [0, -17.5 mm - (major - duct)]])
+  }
+  well = cut(well_plan, axis: y)
+
+  frame print_bed = place(socket.top, at: [0, 0])
+  frame mouth = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

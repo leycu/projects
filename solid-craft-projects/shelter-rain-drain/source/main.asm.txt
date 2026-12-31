@@ -1,0 +1,22 @@
+partdown 3
+assembly "Shelter cover rain drain" {
+  param across = 110 mm in 105..160 mm "Width of the flange"
+  param sheet_t = 0.4 mm in 0.2..1 mm "Thickness of your plastic sheet"
+  param hose = 19 mm in 16..25 mm "Inside of your hose"
+
+  use funnel = part("funnel.part", across: across, sheet: sheet_t)
+  use sheet = part("sheet.part", r: across / 2, t: sheet_t)
+  use clamp = part("clamp.part", r: across / 2, sheet: sheet_t, seat_z: funnel.seat_z)
+  use nut = part("nut.part")
+  use locknut = part("nut.part")
+  use elbow = part("elbow.part", hose: hose)
+
+  joint lay = fixed(funnel.datum_top, sheet.datum_top, same_way: true)
+  // The dish slides up the spout under the sheet
+  joint press = prismatic(funnel.datum_top, clamp.datum_top, limit: -50..0 mm, at: 0 mm, same_way: true)
+  // Each screws up the spout by 4 mm a turn
+  joint tighten = cylindrical(funnel.nut_seats, nut.base, limit: -720..0 deg, pitch: 4 mm, at: 0 deg, same_way: true)
+  joint lock = cylindrical(funnel.lock_seat, locknut.base, limit: -360..0 deg, pitch: 4 mm, at: 0 deg, same_way: true)
+  // Turns the outlet to any direction. The locknut then holds it there
+  joint aim = cylindrical(funnel.elbow_seat, elbow.mouth, limit: -360..0 deg, pitch: 4 mm, at: 0 deg, same_way: true)
+}
