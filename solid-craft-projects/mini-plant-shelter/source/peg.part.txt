@@ -6,7 +6,7 @@ part "Lock peg" {
   made by print(walls: 5, infill: 100, supports: false)
 
   param nose_d = 5.8 mm in 3..7 mm "Nose thickness"
-  param reach = 7.6 mm in 5..9 mm "How far it goes into the stick"
+  param reach = 7.6 mm in 5..24 mm "How far it goes into the stick"
 
   let w = connector.wall
   let past = w + connector.room / 2 + reach
