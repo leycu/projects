@@ -1,79 +1,70 @@
-# Mini plant shelter: braced corners and cover clips
+# Mini plant shelter: light corners and cover clips
 
-Printed parts for a small plant shelter made of 1/2" (12.7 mm) square pine sticks, 36" long. No drilling, tools or hardware for the frame.
-Four identical corners have their braces built in. A printed thumbscrew in each sleeve presses a blunt point into the stick to hold it, and turns back by hand.
-The cover clip is a smaller version of the [shelter cover clip](../shelter-cover-clip/), for the same plastic sheet.
+A small rain shelter for plants, made of 1/2" (12.7 mm) square pine sticks, 36" long, for light to medium wind.
+All printed parts fit on one 256 × 256 mm plate: four corners and ten clips, 173 g of PETG. No drilling.
+Each stick pushes into a tapered cup, and one cable tie holds it. The back legs are shorter, so the roof slopes and sheds rain.
 
 ![Assembled frame](preview.png)
 
 Editable, interactive model with step-by-step assembly: https://claude.ai/artifact/7Cy9Z6PQPuv5tHthrq2shB (private to its owner)
 
-**Nothing here has been printed yet, and the screws' grip on the wood is only calculated. Do the grip test first.**
-Have someone qualified check the design before relying on it.
+**Nothing here has been printed yet.** Have someone qualified check the design before relying on it. Take the cover off in a real storm.
 
-## 1. Grip test
+## Print
 
-Print `grip-test-plate.3mf` (37 g): a short piece of the real sleeve and one thumbscrew.
+Print `one-night-plate.3mf`. Single parts are in `corner` and `clip` (`.stl`, `.3mf`, `.step`).
 
-1. Slide it onto a weathered stick and tighten the screw by hand: until it meets the wood, then about half a turn more.
-2. Hang 3, 5, then 10 kg from it, low over soft ground with your feet clear. Leave 5 kg on for a day.
-3. If it slips at 5 kg or less, don't print the corners.
+| Printer | Time, sliced in PrusaSlicer with generic PETG profiles |
+|---|---|
+| Fast (Bambu class) | about 6 h 7 min |
+| Older, slower | about 13 h 44 min, so print two corners a night |
 
-If the stick is too tight or very loose in the sleeve, change `room` (0.8 mm) by 0.2 mm in the model.
+- PETG, dried first. 0.4 mm nozzle, 0.24 mm layers, 15% infill, no supports.
+- Corners: 5 walls and a 5 mm brim, standing on their cut-off tip as the file opens. Clips: 4 walls.
+- Watch the first layers, since the corners' feet are small.
 
-## 2. Print the rest
+## Also needed
 
-| File (`.stl`, `.3mf`, `.step`) | Count | Weight each | How it lies |
-|---|---|---|---|
-| `corner` | 4, one per plate | 303 g | On its cut-off corner, with a wide brim. 196 × 196 × 88 mm |
-| `thumbscrew` | 12 | 6 g | On its flat side |
-| `clip` | 12 | 6 g | On its side; standing up it would snap along the layers |
+- 16 cable ties, 200 mm: 12 for the corners, 4 for the rafters. Releasable ones can be reused
+- 4 tent pegs and about 4 m of cord
+- The clear sheet, at least 1.9 × 1.4 m to reach the ground
 
-`thumbscrews-and-clips-plate.3mf` holds all 24 small parts.
+## Cut
 
-- PETG, dried first. 0.4 mm nozzle, 0.2 mm layers, 5 walls, 100% infill, no supports.
-- Keep the orientation the files open in. Turn the brim on in the slicer.
-- About 1.35 kg of filament in all. Print one corner and try it before the other three.
-
-## 3. Cut
-
-Five 36" sticks, about 99 × 51 × 48 cm assembled:
+Six 36" sticks:
 
 - 2 whole, 914 mm: long top sticks
-- 3 cut into two 440 mm pieces each: 4 legs and 2 short top sticks
+- 2 cut into one 456 mm rafter and one 415 mm short top stick each
+- 1 cut into two 440 mm front legs
+- 1 cut into two 340 mm back legs
 
 Trim off rotten or crumbly ends first, and leave out sticks that then come up short.
 
-## 4. Assemble
+## Assemble
 
-1. Start three thumbscrews in each corner, about two turns.
-2. Push each stick into its sleeve until it stops, then tighten the screw by hand. No pliers, they could strip the thread. Tug every stick once.
-3. **Tie every corner to a tent peg**, with cord through an opening in its brace. The frame weighs only about 1.7 kg. Push the feet a few centimetres into the soil too.
-4. Lay the cover over, and push the clips up from below until the hook clicks over the stick: four on each long side, two on each short side.
-   Where the cover hangs below the stick, cut a 40 mm slit for the clip and tape the slit's ends.
-5. **Retighten the screws** after a day, then about monthly and before storms. Wood shrinks and plastic relaxes, so the grip fades.
+1. Push each stick through the ring of a corner into the cup until it jams. Put a cable tie through the two slots, round the stick and corner, and pull it tight.
+   The long legs go at the front and the short ones at the back. The corners are square, so all legs lean by the roof's slope, about 13°.
+2. Tug every stick. None should move.
+3. Lay the two rafters on top of the long sticks, a third of the way in from each end, and tie each crossing. They keep the cover from sagging into a pool.
+4. **Tie every corner to a tent peg**, with cord through the opening in the corner. The frame weighs only about 0.6 kg. Push the feet a few centimetres into the soil too.
+5. Lay the cover over, **tight from front to back**, and press the clips down over the sticks with the long tab inside: three on each long side, two on each short side. No slits needed.
+6. After heavy rain, push off any standing water and pull the cover tighter.
 
-To take it apart: pull the clip's tab outward and slide it down; turn each screw back about two turns and pull the stick out.
+To take it apart: pull a clip's inside tab inward and lift it off; release or cut the cable tie and twist the stick out.
 
 ## Estimates
 
-Strength is simulated for a typical PETG print, not measured.
+Simulated for a typical PETG print at 40 °C (clips 50 °C), not measured. Goal: a margin of 2.
 
-| Check | Load | Margin | Goal |
-|---|---|---|---|
-| Knock on a leg across the depth | 100 N (10 kg) | 1.71 | 1.5 |
-| Knock on a leg along the length | 100 N | 1.67 | 1.5 |
-| Steady wind on a leg, 10 h at 40 °C | 10 N | 3.8 | 2 |
-| Tug on a leg, corner | 100 N | 4.9 | 2 |
-| Tug on a leg, thumbscrew | 100 N | 2.9 | 1.5 |
-| Screw left tight, 90 days at 30 °C | 100 N | 2.9 | 2 |
-| Wind lifting the cover, clip, 10 h at 50 °C | 15 N | 12.5 | 2 |
-| Pull on the clip's release tab | 30 N | rough 2.0; 0.66 if poorly printed | 1.5 |
+| Check | Load | Margin |
+|---|---|---|
+| Gust pushing legs out / in | 6 N per foot | 2.24 / 2.21 |
+| Pooled rain for a day | 5 kg of water plus leg bending | 2.18 |
+| Gust lifting on a cord | 15 N, 10 h | 20 |
+| Wind lifting the cover, per clip | 10 N, 10 h | 10.5 |
 
-- These say whether the plastic breaks, not whether a stick slips.
-- **Grip, by hand calculation:** at pessimistic friction (0.2, no help from the dent) a hand-tight screw holds about 40 N, falling to about 20 N as the plastic relaxes. With the dent, perhaps 60 to 200 N. Wind uplift is roughly 10 to 15 N per corner.
-- A poorly bonded corner could break at about 0.6 of the knock.
-- Don't lean on the middle of a long stick. Keep the cover tight so rain doesn't pool.
-- Not tested: thread stripping, drops, frost, the tie-down, and how well the clip's teeth grip the plastic. In the gust simulation one short-side clip slid down about 10 mm.
-
-The earlier version, with drilled sticks, lock pegs and separate wooden braces, is in this folder's git history.
+- The gust is 12 m/s (43 km/h), with the cover down to the ground.
+- A cover sagging 80 mm could pool about 4 kg on this slope, against about 13 kg on a flat roof. A taut one should hold almost none.
+- The corner margins are thin. A poorly bonded corner came out at 0.96, so it could break in that gust.
+- This version is not made for hard knocks. The earlier heavy versions, made for a 10 kg knock, are in this folder's git history.
+- Not tested: how firmly the cable ties hold, drops and frost. Clip strain when snapping on is a hand calculation, 2.0 to 2.3% against a 2.5% limit.

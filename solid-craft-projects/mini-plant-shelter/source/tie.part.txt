@@ -1,0 +1,15 @@
+partdown 3
+part "Cable tie" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#3b3f45"
+  bought
+  designation "Cable tie, 2.5 to 4.8 mm wide, 150 mm or longer, releasable or plain"
+  param w = 14.7 mm in 12..30 mm "Inside width"
+  param h = 14.7 mm in 12..30 mm "Inside height"
+  sketch loop on xy { ring = rect(w + 2.2 mm, h + 2.2 mm, corner: 1.4 mm) - rect(w, h, corner: 0.4 mm) }
+  band = extrude(loop, 3.6 mm, both: true)
+  // The head sits on the inside, away from the cover
+  sketch head_plan on xy { b = rect(5 mm, 5 mm, center: [w / 2 - 4 mm, h / 2 + 2.6 mm]) }
+  head = extrude(head_plan, 5 mm, both: true)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

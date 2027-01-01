@@ -1,116 +1,87 @@
 partdown 3
-part "Braced corner" {
+part "Light corner" {
   material "PETG"
   color "#4f7f5b"
-  made by print(walls: 5, infill: 100, supports: false)
+  made by print(walls: 5, infill: 15, layer: 0.24 mm, supports: false)
 
-  param stick = 12.7 mm in 10..20 mm "Stick thickness"
-  param room = 0.8 mm in 0.2..1.6 mm "Room around the stick"
-  param wall = 5.5 mm in 3.6..7 mm "Sleeve wall thickness"
-  param arm = 140 mm in 130..160 mm "Length of each arm"
-  param web = 5 mm in 3..8 mm "Thickness of the built-in braces"
-  param screw_at = 52 mm in 48..56 mm "Thumbscrew, from the outer corner"
-  param screw_d = 14 mm in 12..16 mm "Thumbscrew thread"
-  param pitch = 4 mm in 3.5..5 mm "Thread pitch"
-  param play = 0.4 mm in 0.2..0.7 mm "Thread play, each side"
+  param stick = 12.7 mm in 12..13.2 mm "Stick thickness"
+  param t = 2.5 mm in 1.2..3 mm "Plate thickness"
+  param arm = 70 mm in 55..90 mm "Length of each arm"
+  param cup = 13 mm in 10..24 mm "Depth of the cups for the stick ends"
+  param ring = 12 mm in 5..20 mm "Length of the ring at each arm's end"
+  param tie_at = 53 mm in 45..80 mm "Cable tie, from the outer corner"
 
-  let bore = stick + room
-  let out = bore + 2 * wall
-  let c = out / 2
-  // Solid corner up to here, where the stick's end stops
-  let floor_at = 34 mm
-  let seat = 1.6 mm
-  let facet = 36 mm
-  // How far the block for the thread stands out from the sleeve
-  let boss = 11 mm
-  let cut_in = 1.6 mm
-  // Width of the groove's floor. Wide, so that two printed threads have room to turn
-  let groove = 0.3 * pitch
-  let thread_d = screw_d + 2 * play
+  // why: the cups narrow from 13.9 to 12.2, so any stick from 12.3 to 13.1 thick jams snugly in them
+  let wide = 13.9 mm
+  let narrow = 12.2 mm
+  let iw = 2.2 mm
+  let out = t + wide + iw
+  let rim = out + 1.3 mm
+  let cup_end = out + cup
+  // How far a stick of this thickness goes in
+  let seat = out + cup * (stick - narrow) / (wide - narrow)
+  let c = t + stick / 2
+  let s = t + 12.7 mm
+  let facet = 20 mm
 
-  // Three square sleeves from one corner: every outer face lies flat under the cover
-  sketch sec_x on yz { s = rect(out, out, center: [c, c], corner: 2 mm) }
-  sleeve_x = extrude(sec_x, arm)
-  sketch sec_y on xz { s = rect(out, out, center: [c, c], corner: 2 mm) }
-  sleeve_y = extrude(sec_y, arm, down: true)
-  sketch sec_z on xy { s = rect(out, out, center: [c, c], corner: 2 mm) }
-  sleeve_z = extrude(sec_z, arm)
+  // Three thin plates that meet like the corner of a box. Each is two arms and the brace between them
+  // why: the braces run out to the ends of the arms, so the thin plates are pushed along their length and not bent
+  let plate = formula(is: polygon([[0, 0], [arm, 0], [arm, rim + 3 mm], [rim + 3 mm, arm], [0, arm]], corner: [0, 0, 4 mm, 4 mm, 0]))
+  // A slot beside each stick lets the cable tie go round the stick and both plates
+  let slots = formula(is: rect(6.5 mm, 3.2 mm, center: [tie_at, s + 0.5 mm]) + rect(3.2 mm, 6.5 mm, center: [s + 0.5 mm, tie_at]))
+  // An opening in each brace saves plastic, and takes the cord down to a tent peg
+  let window = formula(is: polygon([[out + 3 mm, out + 3 mm], [arm - 13 mm, out + 3 mm], [out + 3 mm, arm - 13 mm]], corner: 4 mm))
+  sketch plan_z on xy { p = plate() - slots() - window() }
+  plate_z = extrude(plan_z, t)
+  sketch plan_y on xz { p = plate() - slots() - window() }
+  plate_y = extrude(plan_y, t, down: true)
+  sketch plan_x on yz { p = plate() - slots() - window() }
+  plate_x = extrude(plan_x, t)
 
-  // Built-in braces. The openings save plastic, and the big one leaves room for a hand on the thumbscrew.
-  // why: every opening is square to the arms, so its roof stays steep while printing and needs no support
-  let side = out - 2 mm
-  let brace = formula(is: polygon([[side, side], [arm - 2 mm, side], [arm - 2 mm, out + 2 mm], [out + 2 mm, arm - 2 mm], [side, arm - 2 mm]]))
-  let low = out + 8 mm
-  let high = (arm + out - 21 mm) / 2
-  let hand = formula(is: rect(high - low, high - low, center: [(low + high) / 2, (low + high) / 2], corner: 3 mm))
-  let lx = arm - 50 mm
-  let small = formula(is: rect(24 mm, 14 mm, center: [lx, low + 7 mm], corner: 3 mm) + rect(14 mm, 24 mm, center: [low + 7 mm, lx], corner: 3 mm))
-  sketch web_z_plan on xy { t = brace() - hand() - small() }
-  web_z = extrude(web_z_plan, web)
-  sketch web_y_plan on xz { t = brace() - hand() - small() }
-  web_y = extrude(web_y_plan, web, down: true)
-  sketch web_x_plan on yz { t = brace() - hand() - small() }
-  web_x = extrude(web_x_plan, web)
+  // Short cups at the corner keep the ends of the sticks from swinging inward
+  sketch block_x on yz { b = rect(out, out, center: [out / 2, out / 2]) }
+  cup_x = extrude(block_x, cup_end)
+  sketch block_y on xz { b = rect(out, out, center: [out / 2, out / 2]) }
+  cup_y = extrude(block_y, cup_end, down: true)
+  sketch block_z on xy { b = rect(out, out, center: [out / 2, out / 2]) }
+  cup_z = extrude(block_z, cup_end)
+  // A closed ring at the end of each arm, so the thin plates cannot twist or fold open
+  frame end_x = place(origin: [arm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch ring_plan_x on end_x { b = rect(rim, rim, center: [rim / 2, rim / 2]) + polygon([[0, 0], [rim + 3 mm, 0], [rim + 3 mm, t], [rim, t + 3 mm], [t + 3 mm, rim], [t, rim + 3 mm], [0, rim + 3 mm]]) - rect(wide, wide, corner: 0.6 mm, center: [t + wide / 2, t + wide / 2]) }
+  ring_x = extrude(ring_plan_x, ring, down: true)
+  frame end_y = place(origin: [0, arm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch ring_plan_y on end_y { b = rect(rim, rim, center: [rim / 2, rim / 2]) + polygon([[0, 0], [rim + 3 mm, 0], [rim + 3 mm, t], [rim, t + 3 mm], [t + 3 mm, rim], [t, rim + 3 mm], [0, rim + 3 mm]]) - rect(wide, wide, corner: 0.6 mm, center: [t + wide / 2, t + wide / 2]) }
+  ring_y = extrude(ring_plan_y, ring, down: true)
+  frame end_z = place(origin: [0, 0, arm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch ring_plan_z on end_z { b = rect(rim, rim, center: [rim / 2, rim / 2]) + polygon([[0, 0], [rim + 3 mm, 0], [rim + 3 mm, t], [rim, t + 3 mm], [t + 3 mm, rim], [t, rim + 3 mm], [0, rim + 3 mm]]) - rect(wide, wide, corner: 0.6 mm, center: [t + wide / 2, t + wide / 2]) }
+  ring_z = extrude(ring_plan_z, ring, down: true)
+  frame mouth_x = place(origin: [cup_end, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame mouth_y = place(origin: [0, cup_end, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame mouth_z = place(origin: [0, 0, cup_end], z: [0, 0, 1], x: [1, 0, 0])
+  // The two outer faces stay straight, in line with the plates. Only the inner ones slope
+  let lean = atan((wide - narrow) / cup)
+  sketch hole_x on mouth_x { r = rect(wide, wide, center: [t + wide / 2, t + wide / 2]) }
+  bore_x = cut(hole_x, depth: cup, draft: lean, upright: [left, bottom])
+  sketch hole_y on mouth_y { r = rect(wide, wide, center: [t + wide / 2, t + wide / 2]) }
+  bore_y = cut(hole_y, depth: cup, draft: lean, upright: [left, bottom])
+  sketch hole_z on mouth_z { r = rect(wide, wide, center: [t + wide / 2, t + wide / 2]) }
+  bore_z = cut(hole_z, depth: cup, draft: lean, upright: [left, bottom])
 
-  // Blocks that carry the thumbscrews' threads, one in each big opening
-  sketch boss_x_plan on xz(-out + 1 mm) { b = rect(out, out, center: [screw_at, c], corner: 2 mm) }
-  boss_x = extrude(boss_x_plan, boss + 1 mm, down: true)
-  sketch boss_y_plan on xy(out - 1 mm) { b = rect(out, out, center: [c, screw_at], corner: 2 mm) }
-  boss_y = extrude(boss_y_plan, boss + 1 mm)
-  sketch boss_z_plan on yz(out - 1 mm) { b = rect(out, out, center: [c, screw_at], corner: 2 mm) }
-  boss_z = extrude(boss_z_plan, boss + 1 mm)
-
-  // A thicker side next to each block, since a tight screw tries to spread the sleeve open there
-  let band = 3.5 mm
-  sketch band_x_plan on yz(screw_at - c) { b = rect(out - 1 mm, out / 2 + band, center: [c, (3 * out / 2 + band) / 2], corner: 2 mm) }
-  band_x = extrude(band_x_plan, out)
-  sketch band_y_plan on xz(-(screw_at - c)) { b = rect(out / 2 + band, out - 1 mm, center: [(3 * out / 2 + band) / 2, c], corner: 2 mm) }
-  band_y = extrude(band_y_plan, out, down: true)
-  sketch band_z_plan on xy(screw_at - c) { b = rect(out - 1 mm, out / 2 + band, center: [c, (3 * out / 2 + band) / 2], corner: 2 mm) }
-  band_z = extrude(band_z_plan, out)
-
-  // Sockets for the sticks, down to the solid corner
-  sketch bore_x_plan on yz(arm) { s = rect(bore, bore, center: [c, c], corner: 1 mm) }
-  bore_x = cut(bore_x_plan, depth: arm - floor_at)
-  sketch bore_y_plan on xz(-floor_at) { s = rect(bore, bore, center: [c, c], corner: 1 mm) }
-  bore_y = cut(bore_y_plan, depth: arm - floor_at)
-  sketch bore_z_plan on xy(arm) { s = rect(bore, bore, center: [c, c], corner: 1 mm) }
-  bore_z = cut(bore_z_plan, depth: arm - floor_at)
-
-  // Round at the bottom of each socket, so it does not split there
-  bottom = fillet(edges(bore_x.floor, bore_x.walls) + edges(bore_y.start, bore_y.walls) + edges(bore_z.floor, bore_z.walls), 2 mm)
-
-  // Easy way in for the sticks
-  way_in = chamfer(edges(sleeve_x.end, bore_x.walls) + edges(sleeve_y.end, bore_y.walls) + edges(sleeve_z.end, bore_z.walls), 1 mm)
-
-  // Threaded holes for the thumbscrews, through the block and one wall
-  frame screw_place_x = place(origin: [screw_at, out + boss, c], z: [0, 1, 0], x: [1, 0, 0])
-  screw_x = hole(screw_place_x, at: [0, 0], d: thread_d - 2 * cut_in, depth: boss + wall + 1 mm)
-  frame screw_place_y = place(origin: [c, screw_at, out + boss], z: [0, 0, 1], x: [0, 1, 0])
-  screw_y = hole(screw_place_y, at: [0, 0], d: thread_d - 2 * cut_in, depth: boss + wall + 1 mm)
-  frame screw_place_z = place(origin: [out + boss, c, screw_at], z: [1, 0, 0], x: [0, 0, 1])
-  screw_z = hole(screw_place_z, at: [0, 0], d: thread_d - 2 * cut_in, depth: boss + wall + 1 mm)
-  lead_in = chamfer(edges(boss_x.end, screw_x.wall) + edges(boss_y.end, screw_y.wall) + edges(boss_z.end, screw_z.wall), 1.6 mm)
-  turns_x = thread(screw_x.wall, pitch: pitch, depth: cut_in, root: groove, from: boss_x.end)
-  turns_y = thread(screw_y.wall, pitch: pitch, depth: cut_in, root: groove, from: boss_y.end)
-  turns_z = thread(screw_z.wall, pitch: pitch, depth: cut_in, root: groove, from: boss_z.end)
+  // Soft outside edges, for the cover and the cable ties
+  soft = chamfer(edges(near: [arm - 5 mm, 0, 0]) + edges(near: [0, arm - 5 mm, 0]) + edges(near: [0, 0, arm - 5 mm]), 0.8 mm)
 
   // The outermost corner is cut off flat: nothing sharp under the cover, and a foot to print on
+  // why: standing on this foot every plate leans by the same 35 degrees, so nothing needs support
   frame facet_place = place(origin: [facet / 3, facet / 3, facet / 3], z: [1, 1, 1])
   facet_cut = cut(below: facet_place)
-
-  // why: standing on this facet the braces grow up as leaning walls, and no layer runs straight across an arm
   frame print_bed = place(facet_cut.floor, at: [facet / 3, facet / 3, facet / 3])
-  frame socket_x = place(origin: [floor_at + seat, c, c], z: [1, 0, 0], x: [0, 1, 0])
-  frame socket_y = place(origin: [c, floor_at + seat, c], z: [0, 1, 0], x: [0, 0, 1])
-  frame socket_z = place(origin: [c, c, floor_at + seat], z: [0, 0, 1], x: [1, 0, 0])
-  // Where the thumbscrews' points meet a stick that is lying in the middle of its sleeve
-  let meets = c + stick / 2
-  // Turned so that the two threads mesh there
-  let aim = 170 deg  // with a little gap, so its handle lies along the brace
-  let aim_2 = 30 deg
-  frame screw_tip_x = place(origin: [screw_at, meets + 0.3 mm, c], z: [0, 1, 0], x: [cos(aim), 0, -sin(aim)])
-  frame screw_tip_y = place(origin: [c, screw_at, meets], z: [0, 0, 1], x: [-sin(aim_2), cos(aim_2), 0])
-  frame screw_tip_z = place(origin: [meets, c, screw_at], z: [1, 0, 0], x: [0, -sin(aim_2), cos(aim_2)])
+
+  frame socket_x = place(origin: [seat, c, c], z: [1, 0, 0], x: [0, 1, 0])
+  frame socket_y = place(origin: [c, seat, c], z: [0, 1, 0], x: [0, 0, 1])
+  frame socket_z = place(origin: [c, c, seat], z: [0, 0, 1], x: [1, 0, 0])
+  // Middle of each cable tie
+  frame tie_x = place(origin: [tie_at, s / 2, s / 2], z: [1, 0, 0], x: [0, 1, 0])
+  frame tie_y = place(origin: [s / 2, tie_at, s / 2], z: [0, 1, 0], x: [0, 0, 1])
+  frame tie_z = place(origin: [s / 2, s / 2, tie_at], z: [0, 0, 1], x: [1, 0, 0])
   frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
