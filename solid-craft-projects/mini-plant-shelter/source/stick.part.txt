@@ -6,25 +6,7 @@ part "Pine stick" {
   designation "Waddell 1/2 in square pine, {length:mm} long"
   param side = 12.7 mm in 10..20 mm "Stick thickness"
   param length = 440 mm in 60..914 mm "Length"
-  param hole_at = 23 mm in 10..30 mm "Peg hole, from the end"
-  param role: count = 0 in 0..4 "0 short top, 1 long top, 2 leg, 3 other leg, 4 brace"
-  param brace_at = 200 mm in 30..400 mm "Long side brace hole, from the end"
-  param short_at = 103 mm in 30..400 mm "Short side brace hole, from the end"
   sketch section on xy { outline = rect(side, side, corner: 0.6 mm) }
   stick = extrude(section, length)
-  // Drilled in place, through the holes in the connectors' walls. Where the braces go depends on the stick
-  let deep = 9 mm
-  let near = [0, hole_at]
-  let far = [0, length - hole_at]
-  let mid = [0, brace_at]
-  let mid_far = [0, length - brace_at]
-  let short = [0, short_at]
-  let short_far = [0, length - short_at]
-  // For the corner connectors' lock pegs: drilled part way
-  near_hole = hole(stick.right, at: [near], d: 0.25 inch, depth: deep)
-  far_hole = hole(stick.back, at: [[far], [far], [short], [mid], [near]][role], d: 0.25 inch, depth: [deep, deep, deep, deep, 0.02 mm][role])
-  // For the braces' through pegs: drilled right through, so the peg is held on both sides
-  brace_right = hole(stick.right, at: [[short, short_far], [near], [mid], [short], [near, far]][role], d: 0.25 inch, depth: [side, deep + 0.02 mm, side, side, side][role])
-  brace_back = hole(stick.back, at: [[far], [mid, mid_far], [short], [mid], [near]][role], d: 0.25 inch, depth: [deep + 0.02 mm, side, side, side, 0.02 mm][role])
   frame low = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
