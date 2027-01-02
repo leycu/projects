@@ -38,7 +38,7 @@ The air stays near normal atmospheric pressure (0.8 to 1.3 bar absolute). A 3 ba
 
 | Sand | Electric power | After a 2 W water pump |
 |---|---|---|
-| 300 °C | 5.9 W | 3.9 W |
+| 300 °C | 6.0 W | 4.0 W |
 | 350 °C | 8.8 W | 6.8 W |
 | 400 °C | 11.7 W | 9.7 W |
 
