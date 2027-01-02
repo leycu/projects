@@ -9,29 +9,30 @@ part "Cover clip" {
   param long = 28 mm in 8..40 mm "Clip length along the stick"
   param t = 3 mm in 2.4..4 mm "Spring thickness"
   param bite = 1.4 mm in 0..2 mm "How hard the ridges squeeze"
-  param hook = 1.2 mm in 0.8..3 mm "Hook reach under the stick"
-  param arch = 10 mm in 3..14 mm "Height of the spring above the stick"
+  param hook = 3.2 mm in 1..5 mm "Hook reach over the stick"
+  param arch = 12.5 mm in 3..14 mm "Depth of the spring below the stick"
 
   // Inside faces, from the stick's outer bottom edge. The outside of the shelter is at -y
   let left = -gap
   let right = stick + gap
-  let top = stick + arch
-  let under = -0.9 mm
+  let over = stick + 0.8 mm
+  let low = -arch
+  let mid = stick / 2
 
-  // why: the tall arch works like a clothes peg, so the squeeze stays nearly the same with one
-  // layer of plastic or several folded ones
+  // why: it goes on from below, so nothing has to cross the roof sheet. The inside leg stops just under
+  // the sheet, and the outside leg hooks over the stick's top edge with the sheet in between
   sketch profile on yz {
     body = polygon([
-      [left - t, top + t], [left - t, under - 1.5 mm], [left - t - 1.8 mm, under - 9 mm], [left - 2.6 mm, under - 10 mm], [hook, under - 1.3 mm], [hook, under], [left, under],
-      [left, top], [right, top], [right, under], [stick - hook, under], [stick - hook, under - 1.3 mm], [stick - left + 2.6 mm, under - 10 mm],
-      [right + 6.4 mm, under - 16 mm], [right + 9 mm, under - 15 mm], [right + t, under - 1.5 mm], [right + t, top + t]],
-      corner: [8 mm, 4 mm, 1 mm, 1 mm, 0.5 mm, 0.3 mm, 0.6 mm, 5 mm, 5 mm, 0.6 mm, 0.3 mm, 0.5 mm, 4 mm, 1.1 mm, 1.1 mm, 4 mm, 8 mm])
+      [left - t, low - t], [left - t, over + 1 mm], [left - 8.4 mm, over + 14 mm], [left - 5.8 mm, over + 15 mm], [hook, over + 1.6 mm], [hook, over], [left, over],
+      [left, low], [mid - 1 mm, low], [mid - 1 mm, -1.5 mm], [mid + 1 mm, -1.5 mm], [mid + 1 mm, low], [right, low],
+      [right, stick - 4 mm], [right + 1.4 mm, stick - 1.5 mm], [right + t, stick - 1.5 mm], [right + t, low - t]],
+      corner: [8.6 mm, 4 mm, 1.1 mm, 1.1 mm, 0.6 mm, 0.3 mm, 0.6 mm, 5.6 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 5.6 mm, 1 mm, 0.4 mm, 0.6 mm, 8.6 mm])
     // Ridges on both sides, so plastic that wraps round under the stick is caught a second time.
-    // Flat underneath against pulling out, sloped above so the clip slides on. Blunt, to spare the plastic
-    out_low = polygon([[left - 1 mm, 2.4 mm], [bite, 3.2 mm], [left - 1 mm, 7.4 mm]], corner: [0 mm, 0.4 mm, 0 mm])
-    out_high = polygon([[left - 1 mm, 7.5 mm], [bite * 0.6, 8.3 mm], [left - 1 mm, 12.3 mm]], corner: [0 mm, 0.4 mm, 0 mm])
-    in_low = polygon([[right + 1 mm, 2.4 mm], [stick - bite, 3.2 mm], [right + 1 mm, 7.4 mm]], corner: [0 mm, 0.4 mm, 0 mm])
-    in_high = polygon([[right + 1 mm, 7.5 mm], [stick - bite * 0.6, 8.3 mm], [right + 1 mm, 12.3 mm]], corner: [0 mm, 0.4 mm, 0 mm])
+    // Sloped above so the clip slides on, flat underneath so it grips coming off. Blunt, to spare the plastic
+    out_high = polygon([[left - 1 mm, 6.7 mm], [bite, 7.5 mm], [left - 1 mm, 11.5 mm]], corner: [0 mm, 0.4 mm, 0 mm])
+    out_low = polygon([[left - 1 mm, 2 mm], [bite * 0.6, 2.8 mm], [left - 1 mm, 6.6 mm]], corner: [0 mm, 0.4 mm, 0 mm])
+    in_high = polygon([[right + 1 mm, 6.7 mm], [stick - bite, 7.5 mm], [right + 1 mm, 11 mm]], corner: [0 mm, 0.4 mm, 0 mm])
+    in_low = polygon([[right + 1 mm, 2 mm], [stick - bite * 0.6, 2.8 mm], [right + 1 mm, 6.6 mm]], corner: [0 mm, 0.4 mm, 0 mm])
     outline = body + out_low + out_high + in_low + in_high
   }
   clip = extrude(profile, long, both: true)
