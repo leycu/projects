@@ -42,6 +42,18 @@ This is sound power a generator could take, before the generator's losses.
 The [two-way turbine](../two-way-air-turbine/README.md) is a poor match. At ±2% it would take about 0.5 W, more than the tube
 makes at 90 K, so the tube would probably fall silent. A loudspeaker used backwards is the better first generator.
 
+## Buildable version
+
+A 3D model with build steps: https://claude.ai/artifact/JEZPiPU2fm8BRuwVsHCMPn (private to its owner). It stands upright, with the closed
+copper end in a pot of kettle-hot water, a printed ice tank above, and a 3 inch speaker 50 mm below the open top.
+
+It is shorter on the hot side (18.4 cm) to fit a pot, and its plug is 2 cm. Calculated starts across the plug: about 55 K with the speaker
+opening blocked, 62 K with a speaker that resonates at 150 Hz, and 74 to 75 K with a 110 Hz one. It hums at about 71 Hz.
+A speaker further from the open top raises the start quickly (`speaker.py`), and can stop the hum completely. Speaker figures are typical ones, not from a real product.
+
+Its voltage is too low to light an LED directly. That needs a small step-up transformer.
+The pot holds near-boiling water and is open at the front of its lid. Read the steps and warnings in the model first.
+
 ## Looped version
 
 `real_study.py loop` gives starts of 12 to 23 K for 3 and 4 stages. Do not trust that: the published engine with ordinary air needed
@@ -59,4 +71,4 @@ makes at 90 K, so the tube would probably fall silent. A loudspeaker used backwa
 
 ## Rerun
 
-From `source/`, with numpy and scipy: `python ta.py` (checks), `tube_study.py`, `real_study.py tube`, `real_study.py loop`, `final_design.py`.
+From `source/`, with numpy and scipy: `python ta.py` (checks), `tube_study.py`, `real_study.py tube`, `real_study.py loop`, `final_design.py`, `speaker.py`.
