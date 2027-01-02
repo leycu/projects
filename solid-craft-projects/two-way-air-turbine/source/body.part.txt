@@ -1,0 +1,63 @@
+partdown 3
+part "Body" {
+  material "PETG"
+  color "#2e7d84"
+  made by print(walls: 4, infill: 25, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  param throat_w = 3.5 mm in 2..3.6 mm "Jet width"
+  param throat_h = 3.5 mm in 2.5..4 mm "Jet height"
+  param bore = 6.3 mm in 5..6.6 mm "Straw socket"
+  param hose = 8 mm in 7.8..9 mm "Hose inside width"
+  param cavity_r = 21.1 mm in 20.7..21.6 mm "Chamber radius"
+  let high = 10 mm
+  let low = 3.8 mm
+  let jet_y = 18.6 mm
+  let pipe_z = 4.4 mm
+  let screws = [[-25 mm, -11 mm], [25 mm, 11 mm], [18.8 mm, -18.8 mm], [-18.8 mm, 18.8 mm]]
+
+  // Round chamber with two tangent arms, like a double snail shell.
+  sketch plan on xy {
+    disc = circle(r: 24.6 mm)
+    arm_a = rect(30 mm, 13.6 mm, center: [-15 mm, -17.8 mm], corner: [3 mm, 0, 0, 3 mm])
+    arm_b = turn(arm_a, 180 deg)
+    lugs = repeat(circle(d: 10 mm), at: screws)
+    outline = disc + arm_a + arm_b + lugs
+  }
+  shell_block = extrude(plan, high)
+
+  // Hose stubs. Their undersides are flat so they print without supports.
+  sketch stub_half on xy(pipe_z) {
+    half = polygon([[-29 mm, -jet_y], [-29 mm, -jet_y - hose / 2 - 0.2 mm], [-36 mm, -jet_y - hose / 2 - 0.2 mm], [-36 mm, -jet_y - hose / 2 - 0.6 mm], [-39 mm, -jet_y - hose / 2], [-39.5 mm, -jet_y - hose / 2 - 0.6 mm], [-43 mm, -jet_y - hose / 2 + 0.3 mm], [-43 mm, -jet_y]])
+  }
+  stub_a = revolve(stub_half, axis: x, at: -jet_y)
+  stub_b = spin(stub_a, count: 2, about: z)
+  flat_bottom = cut(below: xy)
+
+  // The chamber where the rotor turns.
+  sketch chamber_plan on xy(high) { chamber = circle(r: cavity_r) }
+  chamber = cut(chamber_plan, depth: high - low + 0.6 mm)
+
+  // why: a long taper makes a jet one way, and slows the air gently the other way, which recovers pressure.
+  sketch wide on yz(-28 mm) { outline = circle(d: bore, center: [-jet_y, pipe_z]) }
+  sketch narrow on yz(-6.1 mm) { outline = rect(throat_w, throat_h, center: [-jet_y, low + throat_h / 2]) }
+  taper_a = cut(loft: [wide, narrow])
+  // The throat opens into the chamber.
+  sketch mouth on yz(-2.5 mm) { outline = rect(throat_w, throat_h, center: [-jet_y, low + throat_h / 2]) }
+  mouth_a = cut(mouth, depth: 3.7 mm)
+  // A straw slides in here and stops at the taper.
+  sketch socket on yz(-27.9 mm) { outline = circle(d: bore, center: [-jet_y, pipe_z]) }
+  socket_a = cut(socket, depth: 20 mm)
+  passage_b = spin(taper_a + mouth_a + socket_a, count: 2, about: z)
+
+  // Room for a motor shaft that is slightly long.
+  sketch well_plan on xy(low - 0.6 mm) { well = circle(d: 5 mm) }
+  well = cut(well_plan, depth: 1.6 mm)
+
+  // M3 screws cut their own thread in these.
+  screw_holes = hole(shell_block.top, at: screws, d: 2.7 mm, depth: 8 mm)
+
+  frame print_bed = place(shell_block.bottom, at: [0, 0])
+  frame rim = place(origin: [0, 0, high], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

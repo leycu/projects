@@ -1,0 +1,22 @@
+partdown 3
+part "Small DC motor" {
+  // rough: sizes of a common RF-300 type motor from memory. Measure the real one before printing.
+  mass 22 g
+  color "#b9bec4"
+  bought
+  designation "RF-300 type DC motor, 24.4 mm, 2 mm shaft"
+  param d = 24.4 mm in 20..28.5 mm "Diameter"
+  param shaft_len = 8 mm in 6..10 mm "Shaft length"
+  sketch can_plan on xy { can = circle(d: d) }
+  can = extrude(can_plan, 12.3 mm)
+  edge = fillet(edges(can.top, can.sides), 1.2 mm)
+  sketch boss_plan on can.bottom { boss = circle(d: 6 mm) }
+  boss = extrude(boss_plan, 1.2 mm)
+  sketch shaft_plan on can.bottom { shaft = circle(d: 2 mm) }
+  shaft = extrude(shaft_plan, shaft_len)
+  sketch back_plan on can.top { back = circle(d: 7 mm) }
+  back = extrude(back_plan, 1 mm)
+  sketch tab_plan on can.top { tabs = repeat(rect(0.6 mm, 2.4 mm), at: [[-8 mm, 0], [8 mm, 0]]) }
+  terminals = extrude(tab_plan, 3.5 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

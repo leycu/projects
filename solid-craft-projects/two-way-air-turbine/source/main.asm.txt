@@ -1,0 +1,16 @@
+partdown 3
+assembly "Two-way air turbine" {
+  use body = part("body.part")
+  use rotor = part("rotor.part")
+  use lid = part("lid.part")
+  use motor = part("motor.part")
+  use screws = part("screw.part", copies: 4)
+  joint spin = revolute(body.base, rotor.spin_axis, same_way: true)
+  joint cover = fixed(body.rim, lid.under, same_way: true)
+  joint motor_seat = fixed(lid.motor_face, motor.face, same_way: true)
+  joint screwed = fixed(lid.screw_seats, screws.seat, same_way: true)
+  fit threads = threaded(screws, body)
+  check no_collisions()
+  check clearance(rotor, body) >= 0.5 mm
+  check clearance(rotor, lid) >= 0.5 mm
+}

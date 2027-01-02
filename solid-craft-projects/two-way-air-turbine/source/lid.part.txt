@@ -1,0 +1,49 @@
+partdown 3
+part "Lid" {
+  material "PETG"
+  color "#ece5d6"
+  made by print(walls: 4, infill: 30, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  param motor_d = 24.4 mm in 20..28.5 mm "Motor diameter"
+  param thick = 3 mm in 2.6..4 mm "Lid thickness"
+  let web = 1.6 mm
+  let seat_d = motor_d + 0.5 mm
+  let screws = [[-25 mm, -11 mm], [25 mm, 11 mm], [18.8 mm, -18.8 mm], [-18.8 mm, 18.8 mm]]
+
+  // A flat cover that closes the chamber.
+  sketch plan on xy {
+    outline = circle(r: 24.6 mm) + repeat(circle(d: 10 mm), at: screws)
+  }
+  plate = extrude(plan, thick)
+
+  // The collar holds the motor. Slits let a zip tie squeeze it.
+  sketch collar_plan on plate.top { collar = circle(d: seat_d + 4 mm) }
+  collar = extrude(collar_plan, 10 mm)
+  // The motor's face sits on this floor and seals the shaft opening.
+  sketch seat_plan on collar.end { seat = circle(d: seat_d) }
+  seat = cut(seat_plan, depth: thick + 10 mm - web)
+  sketch slit_plan on xz(20 mm) { slit = rect(1.6 mm, 9.5 mm, center: [0, thick + 5.75 mm]) }
+  slit = cut(slit_plan, depth: 20 mm)
+  more_slits = spin(slit, count: 4, about: z)
+  // Keeps the zip tie from sliding off.
+  sketch tie_plan on xz { groove = rect(1 mm, 3.4 mm, center: [seat_d / 2 + 2 mm, thick + 6.5 mm]) }
+  tie_groove = cut(tie_plan, axis: y)
+
+  // Room for the small round boss on the motor's face.
+  boss_hole = hole(plate.bottom, at: [0, 0], d: 8 mm)
+  screw_holes = hole(plate.bottom, at: [[-25 mm, 11 mm], [25 mm, -11 mm], [18.8 mm, 18.8 mm], [-18.8 mm, -18.8 mm]], d: 3.4 mm)
+
+  // An arrow shows which way the rotor always turns.
+  sketch arrow_plan on plate.top {
+    shaft = stroke([0, -19.5 mm], arc([15.6 mm, -11.7 mm], center: [0, 0], way: ccw), width: 1.4 mm)
+    head = turn(polygon([[22.3 mm, 0], [16.7 mm, 0], [19.5 mm, 5 mm]]), -37 deg)
+    arrow = shaft + head
+  }
+  arrow = cut(arrow_plan, depth: 0.6 mm)
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_face = place(origin: [0, 0, web], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: plate.top)
+}

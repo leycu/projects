@@ -1,0 +1,44 @@
+partdown 3
+part "Rotor" {
+  material "PETG"
+  color "#e2703a"
+  made by print(walls: 3, infill: 40, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param tip_r = 20 mm in 18..20 mm "Blade tip radius"
+  param root_r = 11.6 mm in 9..15 mm "Blade root radius"
+  param blades: count = 12 in 8..18 "Number of blades"
+  param blade_t = 1.2 mm in 0.8..1.6 mm "Blade thickness"
+  param blade_h = 4.1 mm in 3.5..4.1 mm "Blade height"
+  param inlet = 41 deg in 25..50 deg "Blade angle at the tip"
+  param shaft_d = 2.1 mm in 1.5..3.3 mm "Shaft hole"
+  let disc_t = 1.4 mm
+  let low = 3.8 mm
+
+  // Each blade is an arc that meets the jet at the inlet angle and the centre square on.
+  let arc_r = (tip_r * tip_r - root_r * root_r) / (2 * tip_r * cos(inlet))
+  let far = sqrt(root_r * root_r + arc_r * arc_r)
+  let p = (tip_r * tip_r - arc_r * arc_r + far * far) / (2 * far)
+  let q = sqrt(tip_r * tip_r - p * p)
+  let tip = [(p * root_r + q * arc_r) / far, (q * root_r - p * arc_r) / far]
+
+  // The blades hang below the disc, in line with the jets.
+  sketch blade_plan on xy(low) {
+    blade = stroke([root_r, 0], arc(tip, center: [root_r, -arc_r], way: cw), width: blade_t)
+    ring = spin(blade, count: blades)
+  }
+  blade_ring = extrude(blade_plan, blade_h + 0.2 mm)
+
+  // One thin disc carries every blade and prints flat on the bed.
+  sketch disc_plan on xy(low + blade_h) { disc = circle(r: tip_r) }
+  disc = extrude(disc_plan, disc_t)
+
+  // The hub grips the motor shaft.
+  sketch hub_plan on xy(low + 0.6 mm) { hub = circle(d: 6.6 mm) }
+  hub = extrude(hub_plan, blade_h)
+  // why: drawn 0.1 mm over a 2 mm shaft, so it slides on and a drop of glue holds it on any printer.
+  shaft_hole = hole(disc.top, at: [0, 0], d: shaft_d)
+
+  frame print_bed = place(disc.top, at: [0, 0])
+  frame spin_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

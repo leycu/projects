@@ -68,3 +68,7 @@ python check.py WORK 500 14 14000 2     # 3D, depth 2 widths (use 4 for the prin
 python engine.py; python static_heat.py
 python make_stl.py valve.stl open.stl inside.png
 ```
+
+## Next part
+
+The valve-free option is designed in [two-way-air-turbine](../two-way-air-turbine/README.md). Its simulated efficiency is about 12%, so read the power figures above together with that.
