@@ -81,7 +81,8 @@ assembly "Mini plant shelter" {
   frame lash_3 = place(origin: spot(width / 6, (oy - mid), -corners.t), z: [sqrt(0.5), -sqrt(0.5) * co, sqrt(0.5) * si], x: [sqrt(0.5), sqrt(0.5) * co, -sqrt(0.5) * si])
   joint lashed_3 = fixed(lash_3, rafter_ties[3].middle, same_way: true)
 
-  // Clips drop over the sticks from above and hook on the inside. They slide to anywhere on a stick
+  // Clips push on from above, squeeze the plastic against both sides of the stick, and go anywhere on it.
+  // Drawn unbent, their ridges cut into the sticks here. In use the sides spring outward by that much
   frame spot_0 = place(origin: spot(-0.33 * width, -(oy - corners.t), -corners.t - stick), z: up, x: [1, 0, 0])
   joint push_0 = prismatic(spot_0, clips[0].corner, limit: 0..30 mm, at: 0 mm, same_way: true)
   frame spot_1 = place(origin: spot(0 mm, -(oy - corners.t), -corners.t - stick), z: up, x: [1, 0, 0])
