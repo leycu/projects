@@ -1,0 +1,19 @@
+partdown 3
+part "Heat shelf, upper" {
+  material "3003-H14" (density: 2730 kg/m3)
+  color "#c4cad0"
+  made by laser then bend then drill
+  or made by waterjet then bend
+  param t = 3.2 mm in 2..4 mm "Sheet thickness"
+  sketch plan on xy { outline = rect(250 mm, 240 mm, center: [0, 0.4 mm]) }
+  plate = extrude(plan, t)
+  // This flange carries heat in from the black plate.
+  flange_down = flange(plate.front, 22 mm, angle: -90 deg, radius: 3.2 mm, flush: true)
+  // The engine's hot end drops through here.
+  engine_hole = hole(plate.top, at: [0, 0], d: 127.8 mm)
+  probe_holes = hole(plate.top, at: [[-100 mm, 100 mm], [-100 mm, 90 mm]], d: 7.5 mm)
+  // Four long studs clamp the stack.
+  stud_holes = hole(plate.top, at: [[54 mm, 54 mm], [-54 mm, 54 mm], [-54 mm, -54 mm], [54 mm, -54 mm]], d: 6.6 mm)
+  screw_holes = hole(flange_down.start, at: [[-80 mm, 0, -11 mm], [0, 0, -11 mm], [80 mm, 0, -11 mm]], d: 5.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

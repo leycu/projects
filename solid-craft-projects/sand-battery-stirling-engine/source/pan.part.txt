@@ -1,0 +1,14 @@
+partdown 3
+part "Sand pan" {
+  material "304 stainless"
+  color "#a9adb0"
+  made by laser then bend then weld
+  or made by shear then bend then "rivet"
+  sketch plan on xy(204 mm) { outline = rect(262 mm, 262 mm) }
+  body = extrude(plan, 251 mm)
+  hollow = shell(open: body.top, wall: 1 mm)
+  // The black plate covers this window from inside.
+  sketch window on xz(131 mm) { opening = rect(204 mm, 204 mm, center: [0, 330 mm]) }
+  light_window = cut(window, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Cooling coil" {
+  material "Copper" (density: 8960 kg/m3)
+  color "#c46a3b"
+  made by bend
+  // 8 mm copper pipe, wound on the spool and bonded with thermal epoxy.
+  winding = tube(along: helix(d: 148.4 mm, pitch: 9 mm, turns: 4.5, about: place(origin: [0, 0, 553.75 mm], z: [0, 0, 1], x: [1, 0, 0])), d: 8 mm)
+  inlet = tube(along: [[74.2 mm, 0.3 mm, 553.75 mm], [74.2 mm, -165 mm, 553.75 mm]], d: 8 mm)
+  outlet = tube(along: [[-74.2 mm, 0.3 mm, 594.25 mm], [-74.2 mm, -165 mm, 594.25 mm]], d: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

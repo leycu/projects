@@ -1,0 +1,21 @@
+partdown 3
+part "Crank post" {
+  material "6061-T6"
+  color "#8d9aa5"
+  made by machine
+  or made by waterjet then drill
+  param t = 12 mm in 8..16 mm "Thickness"
+  param foot = 96 mm in 70..130 mm "Foot width"
+  // A tapered plate with a bearing pocket.
+  sketch plan on xy {
+    taper = polygon([[-foot / 2, 0], [foot / 2, 0], [foot / 2, 14 mm], [22 mm, 150 mm], [-22 mm, 150 mm], [-foot / 2, 14 mm]], corner: [0, 0, 6 mm, 2 mm, 2 mm, 6 mm])
+    eye = circle(d: 52 mm, center: [0, 162 mm])
+    light = polygon([[-foot / 2 + 16 mm, 16 mm], [foot / 2 - 16 mm, 16 mm], [14 mm, 120 mm], [-14 mm, 120 mm]], corner: 6 mm)
+    outline = taper + eye - light
+  }
+  plate = extrude(plan, t)
+  pocket = hole(plate.top, at: [0, 162 mm], d: 20 mm, counterbore_d: 32 mm, counterbore_depth: 9 mm)
+  foot_screws = hole(plate.front, at: [[-foot / 2 + 12 mm, 6 mm], [foot / 2 - 12 mm, 6 mm]], thread: "M5", depth: 12 mm)
+  frame foot_mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_seat = place(origin: [0, 162 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

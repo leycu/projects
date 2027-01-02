@@ -1,0 +1,14 @@
+partdown 3
+part "Frame screw" {
+  material "304 stainless"
+  color "#a7adb3"
+  bought
+  designation "M5 x 12 pan head"
+  sketch shank_plan on xy { shank_round = circle(d: 4.9 mm) }
+  shank = extrude(shank_plan, 6 mm, down: true)
+  sketch head_plan on xy { head_round = circle(d: 9 mm) }
+  head = extrude(head_plan, 3 mm)
+  sketch key_plan on head.top { key = ngon(6, across: 4 mm) }
+  hex_key = cut(key_plan, depth: 1.5 mm)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

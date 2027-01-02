@@ -1,0 +1,16 @@
+partdown 3
+part "Rock wool" {
+  material "Rock wool" (density: 100 kg/m3)
+  color "#c9b370"
+  made by cut
+  // Fills the space between the hot pan and the cool box.
+  sketch plan on xy(106.4 mm) { outline = rect(457 mm, 457 mm) }
+  block = extrude(plan, 420 mm)
+  sketch pan_plan on block.top { hot = rect(262.4 mm, 262.4 mm) }
+  cavity = cut(pan_plan, depth: 323 mm)
+  // Room for the light funnel.
+  sketch mouth on xz(228.5 mm) { outer = rect(248 mm, 248 mm, center: [0, 330 mm]) }
+  sketch throat on xz(130 mm) { inner = rect(208 mm, 208 mm, center: [0, 330 mm]) }
+  funnel_room = cut(loft: [mouth, throat])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

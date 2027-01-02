@@ -1,0 +1,12 @@
+partdown 3
+part "Stack stud" {
+  material "304 stainless"
+  color "#9aa0a5"
+  bought
+  designation "M6 threaded rod x 250"
+  sketch plan on xy { rod = circle(d: 6 mm) }
+  bar = extrude(plan, 250 mm)
+  sketch nut_plan on xy(245 mm) { hex = ngon(6, across: 10 mm) }
+  nut = extrude(nut_plan, 5 mm)
+  frame o = place(origin: [0, 0, 226 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Light funnel" {
+  material "Polished aluminium sheet" (density: 2700 kg/m3)
+  color "#e6eaee"
+  made by laser then bend
+  // Slanted mirror walls catch light that lands a little wide.
+  sketch mouth on xz(230 mm) { outer = rect(246 mm, 246 mm, center: [0, 330 mm]) }
+  sketch throat on xz(132 mm) { inner = rect(205 mm, 205 mm, center: [0, 330 mm]) }
+  body = loft([throat, mouth])
+  sketch mouth_in on xz(230 mm) { outer = rect(244 mm, 244 mm, center: [0, 330 mm]) }
+  sketch throat_in on xz(132 mm) { inner = rect(203 mm, 203 mm, center: [0, 330 mm]) }
+  hollow = cut(loft: [throat_in, mouth_in])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

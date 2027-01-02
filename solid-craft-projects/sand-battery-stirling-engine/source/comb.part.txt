@@ -1,0 +1,20 @@
+partdown 3
+part "Comb ring stack" {
+  material "3003-H14" (density: 2730 kg/m3)
+  color "#d08a54"
+  made by laser
+  or made by waterjet
+  or made by machine
+  param plies: count = 25 in 1..30 "Rings in the stack"
+  param ply = 3.2 mm in 2..5 mm "Thickness of one ring"
+  param slots: count = 72 in 40..90 "Slots"
+  param slot_w = 2 mm in 1.5..3 mm "Slot width"
+  // Air runs down the slots and takes heat from, or gives it to, the metal teeth.
+  sketch plan on xy {
+    disc = circle(d: 123.5 mm) - circle(d: 101.8 mm)
+    gap = rect(11 mm, slot_w, center: [53.9 mm, 0])
+    outline = disc - spin(gap, count: slots)
+  }
+  stack = extrude(plan, plies * ply)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

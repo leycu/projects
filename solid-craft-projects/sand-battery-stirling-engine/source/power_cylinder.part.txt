@@ -1,0 +1,10 @@
+partdown 3
+part "Power cylinder" {
+  material "6061-T6"
+  color "#dfe5ea"
+  bought
+  designation "Hard-anodized honed air-cylinder tube, 80 mm bore x 113"
+  sketch plan on xy(638 mm) { ring = circle(d: 90 mm, center: [150 mm, 0]) - circle(d: 80 mm, center: [150 mm, 0]) }
+  barrel = extrude(plan, 114 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

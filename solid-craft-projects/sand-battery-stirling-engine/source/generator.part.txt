@@ -1,0 +1,20 @@
+partdown 3
+part "Ironless DC motor as generator" {
+  material "Motor" (density: 5000 kg/m3)
+  color "#3b4650"
+  bought
+  designation "24 V ironless (coreless) DC motor, 40 mm"
+  // rough: outline of a 40 mm coreless motor. Measure yours first.
+  sketch plan on xy { can_round = circle(d: 40 mm) }
+  can = extrude(plan, 68 mm)
+  nose_edge = fillet(edges(can.end, can.sides), 2 mm)
+  sketch band_plan on xy(50 mm) { band_round = circle(d: 41 mm) }
+  band = extrude(band_plan, 10 mm)
+  sketch shaft_plan on xy { shaft_round = circle(d: 6 mm) }
+  axle = extrude(shaft_plan, 23 mm, down: true)
+  sketch tabs_plan on can.end { tabs = repeat(rect(2 mm, 6 mm), at: [[9 mm, 0], [-9 mm, 0]]) }
+  terminals = extrude(tabs_plan, 7 mm)
+  face_screws = hole(can.start, at: ring(center: [0, 0], d: 28 mm, count: 4, start: 45 deg), thread: "M3", depth: 5 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle_mid = place(origin: [0, 0, -17 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

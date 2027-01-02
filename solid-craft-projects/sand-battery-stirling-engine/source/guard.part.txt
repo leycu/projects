@@ -1,0 +1,23 @@
+partdown 3
+part "Slotted guard" {
+  material "5052-H32" (density: 2680 kg/m3)
+  color "#dfe4e6"
+  made by laser then bend then coat
+  or made by cnc_router, material "Polycarbonate" (density: 1200 kg/m3)
+  param slot_w = 8 mm in 4..8 mm "Slot width"
+  // why: slots of 8 mm or less are meant to keep fingers out of the crank, belt and flywheel.
+  sketch plan on xy(530.1 mm) { outline = rect(344 mm, 350 mm, center: [56 mm, 30 mm], corner: 12 mm) }
+  cover = extrude(plan, 420 mm)
+  hollow = shell(open: cover.bottom, wall: 1.5 mm)
+  // You can watch the engine, and its heat can leave.
+  sketch front_slots on xz { slots = repeat(rect(slot_w, 262 mm, corner: 3.9 mm), at: row(from: [-94 mm, 794 mm], to: [206 mm, 794 mm], count: 26)) }
+  front_back_view = cut(front_slots)
+  sketch side_slots on yz { slots = repeat(rect(slot_w, 262 mm, corner: 3.9 mm), at: row(from: [-126 mm, 794 mm], to: [186 mm, 794 mm], count: 27)) }
+  side_view = cut(side_slots)
+  sketch top_slots on xy(950.1 mm) { slots = repeat(rect(slot_w, 290 mm, corner: 3.9 mm), at: row(from: [-94 mm, 30 mm], to: [206 mm, 30 mm], count: 26)) }
+  top_view = cut(top_slots, depth: 5 mm)
+  // Water pipes and the stop valve reach out here.
+  service_holes = hole(cover.front, at: [[-74.2 mm, 594.25 mm], [74.2 mm, 553.75 mm]], d: 12 mm)
+  valve_window = hole(cover.front, at: [110 mm, 626 mm], d: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

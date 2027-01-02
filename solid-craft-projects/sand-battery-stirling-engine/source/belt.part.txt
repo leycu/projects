@@ -1,0 +1,15 @@
+partdown 3
+part "Round belt" {
+  material "Polyurethane" (density: 1200 kg/m3)
+  color "#3aa39a"
+  bought
+  designation "4 mm round polyurethane belt, welded loop"
+  // rough: drawn square. The real belt is round.
+  sketch plan on yz(63.5 mm) {
+    outer = path([-15.03967 mm, 685.04699 mm], line([118.00558 mm, 668.22558 mm]), arc([135.77442 mm, 685.99442 mm], through: [131.24300 mm, 672.75700 mm]), line([118.95301 mm, 819.03967 mm]), arc([-15.03967 mm, 685.04699 mm], through: [-84.78210 mm, 888.78210 mm]))
+    inner = path([-14.66337 mm, 688.02330 mm], line([118.38189 mm, 671.20189 mm]), arc([132.79811 mm, 685.61811 mm], through: [129.12168 mm, 674.87832 mm]), line([115.97670 mm, 818.66337 mm]), arc([-14.66337 mm, 688.02330 mm], through: [-82.66078 mm, 886.66078 mm]))
+    loop = outer - inner
+  }
+  band = extrude(plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

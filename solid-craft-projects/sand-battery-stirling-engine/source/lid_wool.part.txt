@@ -1,0 +1,12 @@
+partdown 3
+part "Rock wool lid" {
+  material "Rock wool" (density: 100 kg/m3)
+  color "#d4bf7e"
+  made by cut
+  sketch plan on xy(456 mm) { outline = rect(262 mm, 262 mm) - circle(d: 128 mm) }
+  block = extrude(plan, 70 mm)
+  // Room for the nuts of the engine bolts.
+  probe_holes = hole(block.top, at: [[-100 mm, 100 mm], [-100 mm, 90 mm]], d: 8 mm)
+  nut_room = hole(block.top, at: ring(center: [0, 0], d: 165 mm, count: 6), d: 18 mm, depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

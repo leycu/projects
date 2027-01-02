@@ -1,0 +1,10 @@
+partdown 3
+part "Steel mesh regenerator" {
+  material "Stainless mesh, 85% open" (density: 1200 kg/m3)
+  color "#8d8f92"
+  made by cut then "roll"
+  // Stores heat each time the air passes, and hands it back on the return.
+  sketch plan on xy(456 mm) { ring = circle(d: 123.4 mm) - circle(d: 101.9 mm) }
+  mesh = extrude(plan, 77 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

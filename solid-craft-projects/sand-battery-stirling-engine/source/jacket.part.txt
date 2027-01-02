@@ -1,0 +1,13 @@
+partdown 3
+part "Cold jacket" {
+  material "6061-T6"
+  color "#7fa9c9"
+  made by turn then drill
+  or made by machine
+  or made by print(process: "SLM"), material "AlSi10Mg" (density: 2670 kg/m3)
+  // A spool: the copper coil winds between its two flanges.
+  sketch section on xz { half = polygon([[61.85 mm, 534 mm], [92.5 mm, 534 mm], [92.5 mm, 544 mm], [70 mm, 544 mm], [70 mm, 604 mm], [92.5 mm, 604 mm], [92.5 mm, 614 mm], [61.85 mm, 614 mm]]) }
+  spool = revolve(section, axis: y)
+  bolts = hole(spool.top, at: ring(center: [0, 0], d: 165 mm, count: 6), d: 6.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

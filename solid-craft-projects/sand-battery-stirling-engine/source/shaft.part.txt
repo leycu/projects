@@ -1,0 +1,15 @@
+partdown 3
+part "Crankshaft" {
+  material "1018 steel"
+  color "#b4bac0"
+  bought
+  designation "15 mm h6 ground shaft x 134"
+  sketch plan on yz { rod = circle(d: 15 mm) }
+  bar = extrude(plan, 134 mm)
+  ends = chamfer(edges(bar.start + bar.end, bar.sides), 0.6 mm)
+  frame axis_mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  // The two cranks stand a quarter turn apart.
+  frame left_end = place(origin: [10 mm, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame right_end = place(origin: [124 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame wheel_seat = place(origin: [57 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

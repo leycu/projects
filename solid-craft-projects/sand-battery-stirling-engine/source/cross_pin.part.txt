@@ -1,0 +1,10 @@
+partdown 3
+part "Displacer pin" {
+  material "Hardened steel" (density: 7850 kg/m3)
+  color "#aab0b6"
+  bought
+  designation "Dowel pin 8 x 24"
+  sketch plan on xy { rod = circle(d: 7.98 mm) }
+  bar = extrude(plan, 24 mm, both: true)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

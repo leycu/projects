@@ -1,0 +1,16 @@
+partdown 3
+part "Outer box" {
+  material "1018 steel"
+  color "#5f7480"
+  made by laser then bend then weld then coat
+  or made by shear then bend then "rivet"
+  param side = 460 mm in 400..600 mm "Outside width"
+  sketch plan on xy(105 mm) { outline = rect(side, side) }
+  body = extrude(plan, 422 mm)
+  // Thin sheet, open at the top.
+  hollow = shell(open: body.top, wall: 1.2 mm)
+  // The sun comes in through this opening.
+  sketch window on xz(side / 2) { opening = rect(250 mm, 250 mm, center: [0, 330 mm]) }
+  sun_opening = cut(window, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Stop valve" {
+  material "360 brass"
+  color "#d1a640"
+  bought
+  designation "Mini ball valve, 1/8 inch"
+  // Opening it lets air in and out, so the engine loses its pressure swing and stops.
+  sketch plan on xz(95 mm) { pipe = circle(d: 12 mm, center: [110 mm, 626 mm]) }
+  neck = extrude(plan, 62 mm)
+  sketch inner_plan on xz(95 mm) { spigot_round = circle(d: 7.9 mm, center: [110 mm, 626 mm]) }
+  spigot = extrude(inner_plan, 20 mm, down: true)
+  sketch body_plan on xz(157 mm) { hex = ngon(6, across: 20 mm, center: [110 mm, 626 mm]) }
+  body = extrude(body_plan, 24 mm)
+  bore = hole(body.front, at: [110 mm, 626 mm], d: 5 mm)
+  sketch stem_plan on xy(634 mm) { stem_round = circle(d: 8 mm, center: [110 mm, -169 mm]) }
+  stem = extrude(stem_plan, 12 mm)
+  sketch lever_plan on xy(643 mm) { lever_shape = slot(from: [110 mm, -169 mm], to: [152 mm, -169 mm], width: 12 mm) }
+  lever = extrude(lever_plan, 4 mm)
+  color lever.top "#c8452f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

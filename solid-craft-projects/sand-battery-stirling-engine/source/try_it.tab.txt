@@ -1,0 +1,292 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "elec",
+ "about": "The engine runs on stored heat and charges a battery pack. Power comes from a thermal model, cut to 60% of theory.",
+ "place": "patio",
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "belt",
+   "gland",
+   "piston",
+   "displacer",
+   "generator",
+   "valve",
+   "screw_frame"
+  ]
+ },
+ "joints": {
+  "crank_turn": {
+   "friction": "0.06 N·m",
+   "sound": "plain"
+  },
+  "door_hinge": {
+   "friction": "0.5 N·m"
+  }
+ },
+ "grips": {
+  "door": {
+   "kind": "wrap",
+   "at": [
+    "280 mm",
+    "-79 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "let": {
+  "swept": "3.1416 / 4 * piston.d ^ 2 * 2 * crank.throw",
+  "shaft": "0.6 * 0.00056 * max(0, (sand - 196 °C) / 1 K) * 101 kPa * swept * 440 / 60 s",
+  "elec": "0.765 * shaft",
+  "rpm": "min(440, max(0, 200 + 1.9 * (sand - 200 °C) / 1 K)) * 1 rpm"
+ },
+ "props": {
+  "table_block": {
+   "shapes": [
+    {
+     "box": [
+      "420 mm",
+      "380 mm",
+      "420 mm"
+     ],
+     "at": [
+      "560 mm",
+      "-60 mm",
+      "210 mm"
+     ],
+     "material": "wood",
+     "finish": "wood",
+     "color": "#a97c50",
+     "round": "12 mm"
+    }
+   ],
+   "fixed": true
+  },
+  "pack": {
+   "shapes": [
+    {
+     "box": [
+      "150 mm",
+      "110 mm",
+      "90 mm"
+     ],
+     "round": "10 mm",
+     "color": "#3f4a52"
+    },
+    {
+     "box": [
+      "90 mm",
+      "2 mm",
+      "26 mm"
+     ],
+     "at": [
+      0,
+      "-55.5 mm",
+      "12 mm"
+     ],
+     "color": "#7be0a0",
+     "finish": "glow",
+     "ghost": true
+    }
+   ],
+   "mass": "1.6 kg",
+   "material": "ABS",
+   "at": [
+    "450 mm",
+    "20 mm",
+    "466 mm"
+   ]
+  },
+  "phone": {
+   "model": "phone",
+   "at": [
+    "660 mm",
+    "-120 mm",
+    "421 mm"
+   ]
+  },
+  "lamp": {
+   "shapes": [
+    {
+     "cylinder": [
+      "90 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7 mm"
+     ],
+     "color": "#dfe4e6"
+    },
+    {
+     "cylinder": [
+      "12 mm",
+      "190 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "105 mm"
+     ],
+     "color": "#dfe4e6"
+    }
+   ],
+   "mass": "700 g",
+   "material": "aluminium",
+   "at": [
+    "660 mm",
+    "60 mm",
+    "421 mm"
+   ]
+  },
+  "bulb": {
+   "on": "lamp",
+   "at": [
+    0,
+    0,
+    "225 mm"
+   ],
+   "shapes": [
+    {
+     "ball": "70 mm",
+     "color": "#fff0c2",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "24 deg",
+   "11 deg"
+  ],
+  "at": [
+   "170 mm",
+   "-40 mm",
+   "520 mm"
+  ],
+  "span": "1500 mm"
+ },
+ "scenes": [
+  {
+   "title": "Evening power",
+   "duration": "9 s",
+   "expect": [
+    "turns of crank_turn over 1"
+   ],
+   "inputs": [
+    "700 mm <= all.zsize <= 1200 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Sand temperature",
+     "id": "sand",
+     "range": [
+      "200 °C",
+      "400 °C"
+     ],
+     "value": "350 °C",
+     "step": "10 K",
+     "shownAs": "temperature (°C)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Electric power",
+     "text": "{elec as power:1}"
+    },
+    {
+     "name": "Engine speed",
+     "text": "{rpm as spin (rpm)}"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "1.2 s",
+     "drive": "door_hinge",
+     "to": "-2 deg",
+     "grip": "door",
+     "button": "Close the door"
+    },
+    {
+     "t": "2 s",
+     "for": "6.5 s",
+     "drive": "crank_turn",
+     "to": "rpm * 6.5 s / 8",
+     "hand": false,
+     "most": "3 N·m",
+     "button": "Start (1/8 speed)"
+    }
+   ]
+  },
+  {
+   "title": "See it work",
+   "duration": "9 s",
+   "expect": [
+    "turns of crank_turn over 1"
+   ],
+   "inputs": [
+    "700 mm <= all.zsize <= 1200 mm"
+   ],
+   "camera": {
+    "from": [
+     "30 deg",
+     "12 deg"
+    ],
+    "at": [
+     "60 mm",
+     0,
+     "740 mm"
+    ],
+    "span": "760 mm"
+   },
+   "sliders": [
+    {
+     "name": "Sand temperature",
+     "id": "sand",
+     "range": [
+      "200 °C",
+      "400 °C"
+     ],
+     "value": "350 °C",
+     "step": "10 K",
+     "shownAs": "temperature (°C)"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "1 s",
+     "change": "guard",
+     "opacity": 0.06,
+     "button": "Look inside the guard"
+    },
+    {
+     "t": "1.5 s",
+     "for": "7 s",
+     "drive": "crank_turn",
+     "to": "rpm * 7 s / 16",
+     "hand": false,
+     "most": "3 N·m",
+     "button": "Run slowly"
+    }
+   ]
+  }
+ ]
+}

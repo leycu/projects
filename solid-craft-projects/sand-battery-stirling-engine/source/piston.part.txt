@@ -1,0 +1,26 @@
+partdown 3
+part "Power piston" {
+  material "6061-T6"
+  color "#f0f2f4"
+  made by turn then machine
+  or made by machine
+  param d = 79.9 mm in 79.7..79.95 mm "Skirt diameter"
+  sketch plan on xy(-20 mm) { disc = circle(d: d) }
+  body = extrude(plan, 46 mm)
+  sketch cup_plan on body.top { hollow_round = circle(d: 66 mm) }
+  cup = cut(cup_plan, depth: 40 mm)
+  // One thin carbon-PTFE ring runs in this groove.
+  sketch groove_section on xz { groove = rect(4 mm, 3.1 mm, center: [d / 2, -13 mm]) }
+  ring_groove = cut(groove_section, axis: y)
+  sketch guide_section on xz { groove = rect(3 mm, 8 mm, center: [d / 2, 17 mm]) }
+  guide_groove = cut(guide_section, axis: y)
+  // Two bosses hold the wrist pin.
+  sketch boss_plan on yz { boss_round = circle(d: 18 mm) }
+  bosses = extrude(boss_plan, 72 mm, both: true)
+  sketch gap_plan on yz { gap = rect(30 mm, 60 mm, center: [0, 16 mm]) & rect(66 mm, 100 mm, center: [0, 36 mm]) }
+  rod_gap = cut(gap_plan, depth: 11 mm, both: true)
+  sketch pin_plan on yz { pin_round = circle(d: 8 mm) }
+  pin_bore = cut(pin_plan)
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame up = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

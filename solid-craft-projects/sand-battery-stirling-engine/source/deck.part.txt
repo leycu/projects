@@ -1,0 +1,22 @@
+partdown 3
+part "Engine deck" {
+  material "6061-T6"
+  color "#aeb9c2"
+  made by machine
+  or made by cnc_router
+  param t = 20 mm in 16..25 mm "Deck thickness"
+  sketch plan on xy(614 mm) { outline = rect(310 mm, 190 mm, center: [60 mm, 0], corner: 14 mm) }
+  plate = extrude(plan, t)
+  // The gland slides the displacer rod here.
+  gland_bore = hole(plate.top, at: [0, 0], d: 20 mm)
+  // Air passage from the cold space to the power cylinder.
+  sketch duct_plan on plate.top { passage = slot(from: [55 mm, 0], to: [150 mm, 0], width: 50 mm) }
+  duct = cut(duct_plan, depth: 12 mm)
+  sketch port_plan on plate.top { opening = circle(d: 99 mm) & rect(30 mm, 50 mm, center: [45 mm, 0]) }
+  port = cut(port_plan)
+  jacket_bolts = hole(plate.top, at: ring(center: [0, 0], d: 165 mm, count: 6), d: 6.6 mm)
+  // why: the valve opens the engine to the room, which stops it.
+  valve_hole = hole(plate.front, at: [110 mm, 622 mm + 2 * 2 mm], d: 8 mm, depth: 75 mm)
+  base_screws = hole(plate.top, at: [[30 mm, -56 mm], [30 mm, 56 mm], [202 mm, -72 mm], [202 mm, 72 mm], [115 mm, -72 mm], [115 mm, 72 mm]], thread: "M5", depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

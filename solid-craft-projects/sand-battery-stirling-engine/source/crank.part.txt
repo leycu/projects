@@ -1,0 +1,24 @@
+partdown 3
+part "Crank disc" {
+  material "1018 steel"
+  color "#7c8790"
+  made by machine
+  or made by laser then machine
+  param throw = 30 mm in 20..35 mm "Crank throw"
+  sketch plan on xy {
+    disc = circle(d: 88 mm)
+    light = circle(d: 16 mm, center: [18 mm, 21 mm]) + circle(d: 16 mm, center: [18 mm, -21 mm])
+    outline = disc - light
+  }
+  web = extrude(plan, 10 mm)
+  bore = hole(web.top, at: [0, 0], d: 15 mm)
+  // The pin is pressed in and fixed with retaining compound.
+  sketch pin_plan on web.top { pin_round = circle(d: 10 mm, center: [throw, 0]) }
+  pin = extrude(pin_plan, 14 mm)
+  sketch shoulder_plan on web.top { shoulder_round = circle(d: 14 mm, center: [throw, 0]) }
+  shoulder = extrude(shoulder_plan, 4 mm)
+  frame back_seat = place(origin: [-44 mm, 0, 5 mm], z: [-1, 0, 0])
+  clamp_screw = hole(back_seat, at: [0, 0], thread: "M6", depth: 40 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame crankpin = place(origin: [throw, 0, 8 mm + 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

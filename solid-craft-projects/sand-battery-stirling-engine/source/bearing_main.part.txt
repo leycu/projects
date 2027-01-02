@@ -1,0 +1,13 @@
+partdown 3
+part "Ball bearing 6002" {
+  material "Bearing steel" (density: 7800 kg/m3)
+  color "#c8ccd0"
+  bought
+  designation "6002-2Z"
+  sketch plan on xy { shape = circle(d: 32 mm) - circle(d: 15 mm) }
+  ring = extrude(plan, 9 mm)
+  sketch groove on ring.top { shield = circle(d: 28 mm) - circle(d: 19 mm) }
+  shield_top = cut(groove, depth: 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mid = place(origin: [0, 0, 4.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

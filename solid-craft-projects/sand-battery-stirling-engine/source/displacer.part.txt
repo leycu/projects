@@ -1,0 +1,25 @@
+partdown 3
+part "Displacer" {
+  material "304 stainless"
+  color "#b8bdc2"
+  made by turn then weld
+  or made by print(process: "SLM"), material "316L" (density: 7950 kg/m3)
+  param length = 180 mm in 150..200 mm "Length"
+  param d = 98 mm in 97..99 mm "Diameter"
+  // A light sealed can. It only pushes air from hot to cold and back.
+  sketch plan on xy(-112 mm) { can_round = circle(d: d) }
+  can = extrude(plan, length, down: true)
+  // why: thin walls keep it light and slow the heat that leaks up the can.
+  hollow = shell(open: can.top, wall: 0.5 mm)
+  sketch lid_plan on xy(-112 mm) { lid_round = circle(d: d) }
+  lid = extrude(lid_plan, 3 mm, down: true)
+  sketch boss_plan on xy(-115 mm) { boss_round = circle(d: 18 mm) }
+  boss = extrude(boss_plan, 10 mm, down: true)
+  // The ground 8 mm rod screws into the boss.
+  sketch rod_plan on xy(-112 mm) { rod_round = circle(d: 8 mm) }
+  rod = extrude(rod_plan, 100.8 mm)
+  // A pinhole keeps pressure from building up in the hot can.
+  vent = hole(lid.start, at: [30 mm, 0], d: 1.5 mm, depth: 6 mm)
+  mass 420 g
+  frame top_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

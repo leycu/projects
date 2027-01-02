@@ -1,0 +1,10 @@
+partdown 3
+part "Stove glass" {
+  material "Ceramic stove glass" (density: 2530 kg/m3)
+  color "#bfe0ea"
+  bought
+  designation "Ceramic stove glass 270 x 270 x 4"
+  sketch face on xz(230.2 mm) { pane = rect(270 mm, 270 mm, center: [0, 330 mm]) }
+  sheet = extrude(face, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

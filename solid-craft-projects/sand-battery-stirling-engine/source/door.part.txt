@@ -1,0 +1,21 @@
+partdown 3
+part "Insulated door" {
+  material "1018 steel"
+  color "#d9682b"
+  made by laser then bend then weld then coat
+  or made by shear then bend then "rivet"
+  // Close it at night: it is meant to keep the heat in.
+  sketch face on xz(-6 mm) { shape = rect(300 mm, 300 mm, center: [162 mm, 0], corner: 10 mm) }
+  panel = extrude(face, 52 mm)
+  soft = fillet(edges(panel.front, panel.sides), 6 mm)
+  hollow = shell(open: panel.back, wall: 1.2 mm)
+  // A wooden pull stays cool.
+  sketch handle_plan on panel.front { pull = repeat(circle(d: 10 mm), at: [[280 mm, 45 mm], [280 mm, -45 mm]]) }
+  posts = extrude(handle_plan, 30 mm)
+  sketch bar_plan on xz(72 mm) { grip = slot(from: [280 mm, 60 mm], to: [280 mm, -60 mm], width: 18 mm) }
+  bar = extrude(bar_plan, 14 mm)
+  // The hinge barrel.
+  sketch barrel_plan on xy { hinge_shape = circle(d: 10 mm, center: [0, 0]) + rect(14 mm, 5 mm, center: [6.5 mm, -2.5 mm]) }
+  barrel = extrude(barrel_plan, 260 mm, both: true)
+  frame hinge = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

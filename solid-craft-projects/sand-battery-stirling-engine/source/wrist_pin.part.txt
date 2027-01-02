@@ -1,0 +1,10 @@
+partdown 3
+part "Wrist pin" {
+  material "Hardened steel" (density: 7850 kg/m3)
+  color "#aab0b6"
+  bought
+  designation "Dowel pin 8 x 70"
+  sketch plan on xy { rod = circle(d: 7.98 mm) }
+  bar = extrude(plan, 70 mm, both: true)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

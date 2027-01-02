@@ -1,0 +1,13 @@
+partdown 3
+part "Top plate" {
+  material "1018 steel"
+  color "#5f7480"
+  made by laser then coat
+  // why: it carries the engine, so the hot sand pan carries no load.
+  sketch plan on xy(527.2 mm) { outline = rect(466 mm, 466 mm, corner: 8 mm) - circle(d: 130 mm) }
+  plate = extrude(plan, 2.8 mm)
+  engine_bolts = hole(plate.top, at: ring(center: [0, 0], d: 165 mm, count: 6), d: 6.6 mm)
+  probe_holes = hole(plate.top, at: [[-100 mm, 100 mm], [-100 mm, 90 mm]], d: 7 mm)
+  rim_screws = hole(plate.top, at: [[-218 mm, -218 mm], [218 mm, -218 mm], [-218 mm, 218 mm], [218 mm, 218 mm]], d: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

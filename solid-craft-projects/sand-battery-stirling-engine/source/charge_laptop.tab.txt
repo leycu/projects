@@ -1,0 +1,123 @@
+{
+ "title": "Charge laptop",
+ "about": "How sand temperature sets power, and how long a battery takes to fill",
+ "show": "model",
+ "format": "4.163",
+ "headline": "Laptop full in {hours as time (h):1}",
+ "note": "From a thermal model of this engine, cut to 60% of theory. Nothing has been built or measured yet.",
+ "look": "home",
+ "faint": [
+  "guard",
+  "box",
+  "insulation",
+  "lid_wool",
+  "door",
+  "top_plate"
+ ],
+ "let": {
+  "swept": "3.1416 / 4 * piston.d ^ 2 * 2 * crank.throw",
+  "shaft": "0.6 * 0.00056 * max(0, (sand - 196 °C) / 1 K) * 101 kPa * swept * 440 / 60 s",
+  "elec": "shaft * 0.9 * 0.85",
+  "heat": "94 W + 0.76 W/K * (sand - 222 °C)",
+  "hours": "capacity / (0.85 * net)",
+  "left": "26 kJ/K * max(0 K, sand - 225 °C) / (heat + 0.5 W/K * (sand - 25 °C))",
+  "waste": "heat - shaft",
+  "net": "max(0.1 W, elec - 2 W)"
+ },
+ "rows": [
+  {
+   "name": "Sand temperature",
+   "slider": "sand",
+   "range": [
+    "230 °C",
+    "400 °C"
+   ],
+   "start": "350 °C",
+   "step": "5 K",
+   "shownAs": "temperature (°C)"
+  },
+  {
+   "name": "Laptop battery",
+   "slider": "capacity",
+   "range": [
+    "10 W·h",
+    "100 W·h"
+   ],
+   "start": "60 W·h",
+   "step": "5 W·h",
+   "shownAs": "energy (Wh)"
+  },
+  {
+   "name": "Electric power",
+   "value": "{elec as power:1}",
+   "parts": [
+    "generator",
+    "pulley"
+   ],
+   "color": "green",
+   "label": true
+  },
+  {
+   "name": "Left after the water pump",
+   "value": "{net as power:1}",
+   "note": "Assumes a 2 W pump. A raised water tank would avoid it."
+  },
+  {
+   "name": "Shaft power",
+   "value": "{shaft as power:1}",
+   "parts": [
+    "flywheel",
+    "shaft",
+    "crank"
+   ],
+   "color": "purple"
+  },
+  {
+   "name": "Heat taken from sand",
+   "value": "{heat as power}",
+   "parts": [
+    "sand_layer",
+    "shelf_upper",
+    "shelf_lower"
+   ],
+   "color": "orange",
+   "label": true
+  },
+  {
+   "name": "Heat into the water",
+   "value": "{waste as power}",
+   "parts": [
+    "coil",
+    "jacket"
+   ],
+   "color": "blue"
+  },
+  {
+   "name": "Runs without sun for",
+   "value": "{left as time (h):1}",
+   "note": "A starting estimate that holds power steady. The engine stops at about 225 °C.",
+   "parts": [
+    "sand_layer"
+   ]
+  }
+ ],
+ "charts": [
+  {
+   "name": "Electric power",
+   "shownAs": "power",
+   "x": "sand",
+   "label": "Sand temperature",
+   "lines": [
+    {
+     "name": "Expected",
+     "y": "elec"
+    },
+    {
+     "name": "Ideal model",
+     "y": "elec / 0.6",
+     "dashed": true
+    }
+   ]
+  }
+ ]
+}

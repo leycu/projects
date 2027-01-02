@@ -1,0 +1,14 @@
+partdown 3
+part "Black absorber plate" {
+  material "1018 steel"
+  color "#25282b"
+  made by machine then coat
+  or made by laser then drill then coat
+  param t = 8 mm in 6..12 mm "Plate thickness"
+  sketch face on xz(127.8 mm) { outline = rect(250 mm, 248 mm, center: [0, 330 mm]) }
+  plate = extrude(face, t, down: true)
+  // why: steel, because aluminium could soften if the mirrors stay aimed with the engine stopped.
+  // Tapped holes take the flange of every shelf.
+  flange_screws = hole(plate.back, at: [[80 mm, 219 mm], [0 mm, 219 mm], [-80 mm, 219 mm], [80 mm, 246 mm], [0 mm, 246 mm], [-80 mm, 246 mm], [80 mm, 273 mm], [0 mm, 273 mm], [-80 mm, 273 mm], [80 mm, 300 mm], [0 mm, 300 mm], [-80 mm, 300 mm], [80 mm, 327 mm], [0 mm, 327 mm], [-80 mm, 327 mm], [80 mm, 354 mm], [0 mm, 354 mm], [-80 mm, 354 mm], [80 mm, 381 mm], [0 mm, 381 mm], [-80 mm, 381 mm], [80 mm, 408 mm], [0 mm, 408 mm], [-80 mm, 408 mm], [80 mm, 435 mm], [0 mm, 435 mm], [-80 mm, 435 mm]], thread: "M5", depth: 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

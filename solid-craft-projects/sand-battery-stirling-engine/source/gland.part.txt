@@ -1,0 +1,14 @@
+partdown 3
+part "Rod gland" {
+  material "Carbon-filled PTFE" (density: 2100 kg/m3)
+  color "#3f4a52"
+  made by turn
+  or made by machine, material "Bronze" (density: 8800 kg/m3)
+  // Guides the displacer rod and seals it, dry, with no oil.
+  sketch plan on xy(614 mm) { shape = circle(d: 20 mm) }
+  body = extrude(plan, 29 mm)
+  sketch flange_plan on xy(634 mm) { rim = circle(d: 34 mm) }
+  flange_rim = extrude(flange_plan, 6 mm)
+  bore = hole(body.top, at: [0, 0], d: 8.06 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

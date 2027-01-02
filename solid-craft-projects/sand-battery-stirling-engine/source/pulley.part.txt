@@ -1,0 +1,14 @@
+partdown 3
+part "Generator pulley" {
+  material "6061-T6"
+  color "#e0a93b"
+  made by turn
+  or made by print, material "PETG"
+  param d = 32 mm in 24..50 mm "Diameter"
+  sketch plan on xy { disc = circle(d: d) }
+  wheel = extrude(plan, 10 mm, both: true)
+  bore = hole(wheel.top, at: [0, 0], d: 6 mm)
+  sketch groove on xz { v = polygon([[d / 2 + 1 mm, 4 mm], [d / 2 + 1 mm, -4 mm], [d / 2 - 3.6 mm, -1.9 mm], [d / 2 - 3.6 mm, 1.9 mm]]) }
+  belt_groove = cut(groove, axis: y)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

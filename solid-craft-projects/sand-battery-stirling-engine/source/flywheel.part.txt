@@ -1,0 +1,23 @@
+partdown 3
+part "Flywheel" {
+  material "1018 steel"
+  color "#c8452f"
+  made by laser then turn
+  or made by waterjet then turn
+  param d = 240 mm in 200..250 mm "Diameter"
+  param t = 12 mm in 8..16 mm "Thickness"
+  sketch plan on xy {
+    disc = circle(d: d)
+    hole_shape = polygon([[32 mm, -9 mm], [88 mm, -36 mm], [88 mm, 36 mm], [32 mm, 9 mm]], corner: 8 mm)
+    outline = disc - spin(hole_shape, count: 5)
+  }
+  wheel = extrude(plan, t, both: true)
+  sketch hub_plan on xy { hub_round = circle(d: 44 mm) }
+  hub = extrude(hub_plan, 26 mm, both: true)
+  bore = hole(hub.top, at: [0, 0], d: 15 mm)
+  // The round belt runs in this groove.
+  sketch groove on xz { v = polygon([[d / 2 + 1 mm, 4 mm], [d / 2 + 1 mm, -4 mm], [d / 2 - 3.6 mm, -1.9 mm], [d / 2 - 3.6 mm, 1.9 mm]]) }
+  belt_groove = cut(groove, axis: y)
+  frame set_seat = place(origin: [0, 22 mm, 9.5 mm], z: [0, 1, 0])
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

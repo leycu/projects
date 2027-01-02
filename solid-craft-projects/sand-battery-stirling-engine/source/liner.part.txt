@@ -1,0 +1,11 @@
+partdown 3
+part "Displacer liner" {
+  material "304 stainless"
+  color "#c9cdd1"
+  made by saw then turn
+  param wall = 0.9 mm in 0.5..1.6 mm "Tube wall"
+  // A 4 inch thin tube. Air must go round its outside, through mesh and combs.
+  sketch plan on xy(376 mm) { ring = circle(d: 101.6 mm) - circle(d: 101.6 mm - 2 * wall) }
+  sleeve = extrude(plan, 233 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

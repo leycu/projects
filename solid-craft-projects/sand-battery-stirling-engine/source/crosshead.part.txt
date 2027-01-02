@@ -1,0 +1,16 @@
+partdown 3
+part "Displacer crosshead" {
+  material "6061-T6"
+  color "#e0a93b"
+  made by machine
+  sketch plan on xz { side = rect(24 mm, 29 mm, center: [0, -3.5 mm], corner: 3 mm) }
+  block = extrude(plan, 20 mm, both: true)
+  sketch gap_plan on yz { gap = rect(24 mm, 24 mm, center: [0, 1 mm]) }
+  rod_gap = cut(gap_plan, depth: 8.6 mm, both: true)
+  sketch pin_plan on yz { pin_round = circle(d: 8 mm) }
+  pin_bore = cut(pin_plan)
+  sketch rod_plan on xy(-10.8 mm) { rod_round = circle(d: 8 mm) }
+  rod_bore = cut(rod_plan, depth: 8 mm)
+  frame wrist = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame up = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Hot cylinder" {
+  material "304 stainless"
+  color "#b9a48c"
+  made by saw then laser then weld
+  or made by machine
+  or made by print(process: "SLM"), material "316L" (density: 7950 kg/m3)
+  param wall = 1.65 mm in 1..2.5 mm "Tube wall"
+  // A 5 inch exhaust tube. Thin steel leaks little heat to the cold end.
+  sketch tube_plan on xy(367 mm) { disc = circle(d: 127 mm) }
+  tube = extrude(tube_plan, 167 mm)
+  sketch flange_plan on xy(530 mm) { ring = circle(d: 185 mm) }
+  top_flange = extrude(flange_plan, 4 mm)
+  sketch bore_plan on xy(534 mm) { round_bore = circle(d: 127 mm - 2 * wall) }
+  bore = cut(bore_plan, depth: 164 mm)
+  bolts = hole(top_flange.top, at: ring(center: [0, 0], d: 165 mm, count: 6), d: 6.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Dry sand layer" {
+  material "Dry silica sand" (density: 1550 kg/m3)
+  color "#d9b27c"
+  bought
+  // rough: loose sand is drawn as a block between two shelves.
+  sketch plan on xy { layer = rect(257 mm, 232 mm, center: [0, 11 mm]) - circle(d: 140.5 mm) - repeat(circle(d: 8 mm), at: [[-100 mm, 100 mm], [-100 mm, 90 mm]]) - repeat(circle(d: 7 mm), at: [[54 mm, 54 mm], [-54 mm, 54 mm], [-54 mm, -54 mm], [54 mm, -54 mm]]) }
+  sand = extrude(plan, 23.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

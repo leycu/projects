@@ -1,0 +1,14 @@
+partdown 3
+part "Base screw" {
+  material "304 stainless"
+  color "#a7adb3"
+  bought
+  designation "ISO 4762 M5 x 20"
+  sketch shank_plan on xy { shank_round = circle(d: 4.2 mm) }
+  shank = extrude(shank_plan, 20 mm, down: true)
+  sketch head_plan on xy { head_round = circle(d: 8.5 mm) }
+  head = extrude(head_plan, 5 mm)
+  sketch key_plan on head.top { key = ngon(6, across: 3 mm) }
+  hex_key = cut(key_plan, depth: 2.5 mm)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

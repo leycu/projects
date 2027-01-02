@@ -1,0 +1,589 @@
+{
+ "title": "Build it",
+ "about": "Order the parts, machine them and put the engine together",
+ "show": "build",
+ "format": "4.163",
+ "cut": {
+  "laser": {
+   "sheet": [
+    "1200 mm",
+    "600 mm"
+   ],
+   "kerf": "0.15 mm"
+  }
+ },
+ "buy": [
+  {
+   "name": "Dry kiln-dried silica sand",
+   "count": 1,
+   "note": "One 25 kg bag. Bake it dry before use."
+  },
+  {
+   "name": "Graphite foil, 0.2 mm",
+   "count": 1,
+   "note": "Wraps the hot end, so heat crosses the gap."
+  },
+  {
+   "name": "Stainless steel mesh, 0.15 mm wire",
+   "count": 1,
+   "note": "A strip 77 mm wide, rolled until 10.7 mm thick. Aim for 350 g."
+  },
+  {
+   "name": "Comb rings, 3.2 mm 3003 aluminium plate",
+   "count": 50,
+   "note": "Laser-cut 50 rings from the Comb ring file: 25 for the hot end, 25 for the cold end."
+  },
+  {
+   "name": "Carbon-filled PTFE ring, 80 mm bore, 3 mm wide",
+   "count": 2,
+   "note": "One fits the piston, one is a spare."
+  },
+  {
+   "name": "PTFE guide strip, 8 mm wide",
+   "count": 1
+  },
+  {
+   "name": "Thermal epoxy",
+   "count": 1
+  },
+  {
+   "name": "Furnace cement and glass rope seal, 5 mm",
+   "count": 1
+  },
+  {
+   "name": "Gasket sheet, 0.5 mm",
+   "count": 1
+  },
+  {
+   "name": "Retaining compound (Loctite 638 or similar)",
+   "count": 1
+  },
+  {
+   "name": "12 V pump, 2 W, with hose for 8 mm pipe and an open 20 L bucket",
+   "count": 1
+  },
+  {
+   "name": "65 W USB-C car charger",
+   "count": 1,
+   "note": "Charges the laptop and phone from the battery."
+  },
+  {
+   "name": "LiFePO4 charge controller, 14.4 V limit, for a 5 to 24 V input",
+   "count": 1,
+   "note": "Do not use a plain boost converter: it may not limit the voltage."
+  },
+  {
+   "name": "12.8 V 6 Ah LiFePO4 battery with built-in protection",
+   "count": 1,
+   "note": "Fit a 10 A fuse at the battery, and wire of 1.5 mm² or thicker."
+  },
+  {
+   "name": "Cartridge heater, 24 V, 250 W, 6 mm steel sheath, 200 mm, leads for 450 °C",
+   "count": 1,
+   "note": "For the first tests. Use an isolated 24 V supply. Do not use a mains heater."
+  },
+  {
+   "name": "High-limit switch with manual reset, probe type, set to 430 °C",
+   "count": 1,
+   "note": "It cuts the heater, and later the mirror holding power."
+  },
+  {
+   "name": "Water flow switch for 8 mm pipe",
+   "count": 1,
+   "note": "Wire it in line with the high-limit switch."
+  },
+  {
+   "name": "M6 x 16 bolts, nuts and washers",
+   "count": 16,
+   "note": "Eight hold the legs. The rest hold the brackets."
+  },
+  {
+   "name": "Steel angle brackets, 30 mm",
+   "count": 12,
+   "note": "Four join the top plate to the box, four hold the guard and four hold the pan."
+  }
+ ],
+ "tools": [
+  "Hex keys 4, 5 mm",
+  "Torque screwdriver",
+  "Drill with 6.5 mm bit",
+  "Round file",
+  "Thermometer, infrared",
+  "Heat-proof gloves",
+  "Welding goggles, shade 5 or darker"
+ ],
+ "steps": [
+  {
+   "title": "Stack the shelves and rings",
+   "note": "Set the rings on the lowest shelf, one shelf on each.\nUse the hot cylinder as a guide to line them up.\nClamp with the four studs.",
+   "moves": [
+    {
+     "on": "shelf_lower[0]",
+     "up": "+z"
+    },
+    {
+     "add": "socket_ring[0]",
+     "on": "shelf_lower[0]",
+     "from": "+z"
+    },
+    {
+     "add": "shelf_lower[1]",
+     "on": "socket_ring[0]",
+     "from": "+z"
+    },
+    {
+     "add": "socket_ring[1]",
+     "on": "shelf_lower[1]",
+     "from": "+z"
+    },
+    {
+     "add": "shelf_lower[2]",
+     "on": "socket_ring[1]",
+     "from": "+z"
+    },
+    {
+     "add": "socket_ring[2]",
+     "on": "shelf_lower[2]",
+     "from": "+z"
+    },
+    {
+     "add": "shelf_lower[3]",
+     "on": "socket_ring[2]",
+     "from": "+z"
+    },
+    {
+     "add": "socket_ring[3]",
+     "on": "shelf_lower[3]",
+     "from": "+z"
+    },
+    {
+     "add": "shelf_lower[4]",
+     "on": "socket_ring[3]",
+     "from": "+z"
+    },
+    {
+     "add": "socket_ring[4]",
+     "on": "shelf_lower[4]",
+     "from": "+z"
+    },
+    {
+     "add": "shelf_upper[0]",
+     "on": "socket_ring[4]",
+     "from": "+z"
+    },
+    {
+     "add": "socket_ring[5]",
+     "on": "shelf_upper[0]",
+     "from": "+z"
+    },
+    {
+     "add": "shelf_upper[1]",
+     "on": "socket_ring[5]",
+     "from": "+z"
+    },
+    {
+     "add": "socket_ring[6]",
+     "on": "shelf_upper[1]",
+     "from": "+z"
+    },
+    {
+     "add": "shelf_upper[2]",
+     "on": "socket_ring[6]",
+     "from": "+z"
+    },
+    {
+     "add": "socket_ring[7]",
+     "on": "shelf_upper[2]",
+     "from": "+z"
+    },
+    {
+     "add": "shelf_upper[3]",
+     "on": "socket_ring[7]",
+     "from": "+z"
+    },
+    {
+     "add": "stud",
+     "on": "shelf_upper[3]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the black plate",
+   "note": "M5 screws go through every shelf flange.\nCoat the joints with copper anti-seize.\nPaint the front with black stove paint rated for 650 °C.",
+   "moves": [
+    {
+     "add": "absorber",
+     "on": "shelf_lower[0]",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Lower the stack into the pan",
+   "note": "Press glass rope and furnace cement round the window, so no sand leaks out.",
+   "moves": [
+    {
+     "add": "pan",
+     "on": "absorber",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fill with baked sand",
+   "note": "Damp sand can spit steam. First bake it at 150 °C for two hours, spread thin.\nPour it in and tap the pan until it settles between the shelves.",
+   "moves": [
+    {
+     "add": "sand_layer",
+     "on": "pan",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Line the outer box",
+   "note": "Mineral wool itches. Wear a mask, gloves and long sleeves.\nDrill the box through the holes in the legs, then bolt them on.\nBolt four brackets inside the rim for the top plate. Hold the pan down with four more.",
+   "moves": [
+    {
+     "add": "insulation",
+     "on": "pan",
+     "from": "-z"
+    },
+    {
+     "add": "box",
+     "on": "insulation",
+     "from": "-z"
+    },
+    {
+     "add": "leg",
+     "on": "box",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the funnel, glass and door",
+   "note": "Leave the glass 1 mm loose, so it can grow when hot.\nFill the door with rock wool.",
+   "moves": [
+    {
+     "add": "funnel",
+     "on": "insulation",
+     "from": "-y"
+    },
+    {
+     "add": "glass",
+     "on": "funnel",
+     "from": "-y"
+    },
+    {
+     "add": "glass_frame",
+     "on": "box",
+     "from": "-y"
+    },
+    {
+     "add": "screw_frame",
+     "on": "glass_frame",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "door",
+     "on": "glass_frame",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Close the top",
+   "note": "Lay the wool lid on, then the top plate. Screw the plate to the rim brackets.\nMark each probe 180 mm from its tip. Push it down to the mark.",
+   "moves": [
+    {
+     "add": "lid_wool",
+     "on": "pan",
+     "from": "+z"
+    },
+    {
+     "add": "top_plate",
+     "on": "box",
+     "from": "+z"
+    },
+    {
+     "add": "probe",
+     "on": "top_plate",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Load the hot cylinder",
+   "note": "Slide in 25 comb rings with their slots in line.\nRoll the steel mesh round the liner, then slide both in.",
+   "moves": [
+    {
+     "add": "hot_comb",
+     "on": "hot_shell",
+     "from": "+z"
+    },
+    {
+     "add": "regenerator",
+     "on": "hot_comb",
+     "from": "+z"
+    },
+    {
+     "add": "liner",
+     "on": "regenerator",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Make the cold end",
+   "note": "Bond the copper coil to the spool with thermal epoxy.\nBond the other 25 comb rings inside the spool.",
+   "moves": [
+    {
+     "add": "coil",
+     "on": "jacket",
+     "from": "-y"
+    },
+    {
+     "add": "cold_comb",
+     "on": "jacket",
+     "from": "+z"
+    },
+    {
+     "add": "jacket",
+     "on": "hot_shell",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Hang the displacer on the deck",
+   "note": "Press the gland into the deck. The rod must slide under its own weight.\nIf it drags, the engine will not run.\nFit the valve only to test it. It comes off again for the guard.",
+   "moves": [
+    {
+     "add": "gland",
+     "on": "deck",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "displacer",
+     "on": "gland",
+     "from": "-z"
+    },
+    {
+     "add": "crosshead",
+     "on": "displacer",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "valve",
+     "on": "deck",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Join the deck to the cold end",
+   "note": "Put a 0.5 mm gasket on each joint.\nTurn the crosshead by hand to check for 2 mm of room at both ends.",
+   "moves": [
+    {
+     "add": "deck",
+     "on": "jacket",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Mount the cylinder and piston",
+   "note": "Fix the cylinder with retaining compound. Put a gasket under the plate.\nFit the piston ring and guide strip dry. Never oil this engine: hot oil vapour can burn.",
+   "moves": [
+    {
+     "add": "base_plate",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "screw_m5",
+     "on": "base_plate",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "power_cylinder",
+     "on": "base_plate",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "conrod[1]",
+     "on": "piston",
+     "from": "+z"
+    },
+    {
+     "add": "wrist_pin",
+     "on": "piston",
+     "from": "+x"
+    },
+    {
+     "add": "piston",
+     "on": "power_cylinder",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the posts, flywheel and cranks",
+   "note": "Hang the belt on the flywheel and stand it between the posts. Slide the shaft through.\nFix the flywheel to the shaft with retaining compound, and let it cure.\nSwing each rod aside to fit its crank. Set the cranks a quarter turn apart.",
+   "moves": [
+    {
+     "add": "post[0]",
+     "on": "base_plate",
+     "from": "+z"
+    },
+    {
+     "add": "bearing_main[0]",
+     "on": "post[0]",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "flywheel",
+     "on": "post[0]",
+     "from": "+z"
+    },
+    {
+     "add": "belt",
+     "on": "flywheel",
+     "from": "-x"
+    },
+    {
+     "add": "post[1]",
+     "on": "base_plate",
+     "from": "+z"
+    },
+    {
+     "add": "bearing_main[1]",
+     "on": "post[1]",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "shaft",
+     "on": "bearing_main[1]",
+     "from": "+x"
+    },
+    {
+     "add": "crank[1]",
+     "on": "shaft",
+     "from": "+x"
+    },
+    {
+     "add": "bearing_rod[1]",
+     "on": "crank[1]",
+     "from": "+x"
+    },
+    {
+     "add": "crank[0]",
+     "on": "shaft",
+     "from": "-x"
+    },
+    {
+     "add": "bearing_rod[0]",
+     "on": "crank[0]",
+     "from": "-x"
+    },
+    {
+     "add": "conrod[0]",
+     "on": "bearing_rod[0]",
+     "from": "-x"
+    },
+    {
+     "add": "cross_pin",
+     "on": "crosshead",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Add the generator and belt",
+   "note": "Turn the engine by hand for two full turns. It must move freely.\nDo not power the motor until the guard is on.",
+   "moves": [
+    {
+     "add": "gen_bracket",
+     "on": "base_plate",
+     "from": "+y"
+    },
+    {
+     "add": "generator",
+     "on": "gen_bracket",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "pulley",
+     "on": "generator",
+     "from": "-x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Set the engine in the box",
+   "note": "The whole machine weighs about 70 kg. Lift the engine with two people.\nWrap the hot end with graphite foil, then lower it in and bolt it down.\nNever move the machine until the sand is below 50 °C.",
+   "moves": [
+    {
+     "add": "hot_shell",
+     "on": "top_plate",
+     "from": "+z"
+    },
+    {
+     "add": "bolt_long",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Put the guard on",
+   "note": "Take the valve off. File the pipe and valve holes into slots that open at the bottom, so the guard can drop on.\nScrew the guard to the top plate with four brackets, then refit the valve.\nNow spin the motor with a 12 V supply. It should turn the engine, and later start it.",
+   "moves": [
+    {
+     "add": "guard",
+     "on": "top_plate",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Test outdoors on the 24 V heater",
+   "note": "Fumes: new wool, paint and cement smoke when first heated. Work outdoors on paving, clear of anything that burns, and stay with it.\nSwap one probe for the heater. Use the other hole for the high-limit switch.\nRun the water first. Heat to 300 °C, which takes about 12 hours. Close the stop valve and press start.",
+   "show": [
+    "guard",
+    "coil"
+   ]
+  },
+  {
+   "title": "Aim the mirrors",
+   "note": "Focused sunlight blinds, burns and starts fires. Wear the goggles, and never reach into the beam. Keep children and pets 5 m away.\nFirst make the mirrors turn away by spring or weight if power, water flow or a probe fails. Without that, do not use the sun.\nSet them to turn away at 400 °C.\nIn trouble, turn the mirrors away first, from behind them. Only then close the door.",
+   "show": [
+    "glass",
+    "probe"
+   ]
+  }
+ ],
+ "inputs": [
+  "bolt_long.count = 5"
+ ],
+ "flexible": [
+  "sand_layer",
+  "coil",
+  "belt",
+  "conrod"
+ ]
+}

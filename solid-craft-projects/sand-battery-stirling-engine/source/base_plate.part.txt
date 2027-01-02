@@ -1,0 +1,15 @@
+partdown 3
+part "Cylinder base" {
+  material "6061-T6"
+  color "#8d9aa5"
+  made by machine
+  or made by laser then machine
+  // Closes the air passage and carries the cylinder and the crank posts.
+  sketch plan on xy(634 mm) { outline = rect(190 mm, 170 mm, center: [115 mm, 0], corner: 10 mm) }
+  plate = extrude(plan, 8 mm)
+  head_room = hole(plate.top, at: [[41.25 mm, 71.45 mm], [41.25 mm, -71.45 mm]], d: 12 mm)
+  bore = hole(plate.top, at: [150 mm, 0], d: 80 mm, counterbore_d: 90.1 mm, counterbore_depth: 4 mm)
+  deck_screws = hole(plate.top, at: [[30 mm, -56 mm], [30 mm, 56 mm], [202 mm, -72 mm], [202 mm, 72 mm], [115 mm, -72 mm], [115 mm, 72 mm]], d: 5.5 mm)
+  post_screws = hole(plate.bottom, at: [[28 mm, 36 mm], [28 mm, -36 mm], [91 mm, 52 mm], [91 mm, -52 mm]], d: 5.5 mm, countersink_d: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

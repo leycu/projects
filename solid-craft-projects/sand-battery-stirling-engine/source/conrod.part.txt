@@ -1,0 +1,20 @@
+partdown 3
+part "Connecting rod" {
+  material "7075-T6"
+  color "#e0a93b"
+  made by machine
+  or made by waterjet then drill
+  param length = 110 mm in 90..140 mm "Between centres"
+  sketch plan on xy {
+    big = circle(d: 37 mm)
+    small = circle(d: 20 mm, center: [length, 0])
+    beam = polygon([[0, 11 mm], [length, 7 mm], [length, -7 mm], [0, -11 mm]])
+    window = polygon([[27 mm, 5 mm], [length - 18 mm, 2.8 mm], [length - 18 mm, -2.8 mm], [27 mm, -5 mm]], corner: 2 mm)
+    outline = round(big + small + beam, 4 mm) - window
+  }
+  rod = extrude(plan, 8 mm, both: true)
+  big_bore = hole(rod.top, at: [0, 0], d: 26 mm)
+  small_bore = hole(rod.top, at: [length, 0], d: 8.05 mm)
+  frame big_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame small_end = place(origin: [length, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

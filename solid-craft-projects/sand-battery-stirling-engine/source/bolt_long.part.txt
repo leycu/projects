@@ -1,0 +1,16 @@
+partdown 3
+part "Engine bolt" {
+  material "304 stainless"
+  color "#a7adb3"
+  bought
+  designation "ISO 4762 M6 x 120"
+  sketch shank_plan on xy { shank_round = circle(d: 6 mm) }
+  shank = extrude(shank_plan, 118 mm, down: true)
+  sketch head_plan on xy { head_round = circle(d: 10 mm) }
+  head = extrude(head_plan, 6 mm)
+  sketch key_plan on head.top { key = ngon(6, across: 5 mm) }
+  hex_key = cut(key_plan, depth: 3.0 mm)
+  sketch nut_plan on xy(-106.8 mm) { nut_hex = ngon(6, across: 10 mm) - circle(d: 6 mm) }
+  nut = extrude(nut_plan, 5 mm, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

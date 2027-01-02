@@ -1,0 +1,13 @@
+partdown 3
+part "Temperature probe" {
+  material "304 stainless"
+  color "#d1a640"
+  bought
+  designation "K-type thermocouple, 6 mm steel sheath, 200 mm"
+  // why: two probes. One steers the mirrors away when the sand is hot enough, one is a separate alarm.
+  sketch plan on xy { sheath = circle(d: 6 mm) }
+  rod = extrude(plan, 200 mm)
+  sketch head_plan on xy(185 mm) { head_round = circle(d: 9 mm) }
+  head = extrude(head_plan, 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

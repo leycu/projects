@@ -1,0 +1,17 @@
+partdown 3
+part "Generator bracket" {
+  material "6061-T6"
+  color "#8d9aa5"
+  made by laser then bend
+  or made by print, material "ASA" (density: 1070 kg/m3)
+  // Drawn in the engine's axes: an angle on the cylinder base.
+  sketch face on yz(79 mm) { side = polygon([[56 mm, 642 mm], [84 mm, 642 mm], [144 mm, 664 mm], [144 mm, 708 mm], [96 mm, 708 mm], [56 mm, 664 mm]], corner: [0, 0, 8 mm, 20 mm, 20 mm, 6 mm]) }
+  web = extrude(face, 4 mm)
+  sketch foot_plan on xy(642 mm) { foot_shape = rect(34 mm, 27 mm, center: [96 mm, 70.5 mm], corner: 3 mm) }
+  foot = extrude(foot_plan, 4 mm)
+  shaft_hole = hole(web.right, at: [120 mm, 684 mm], d: 16 mm)
+  motor_screws = hole(web.right, at: ring(center: [120 mm, 684 mm], d: 28 mm, count: 4, start: 45 deg), d: 3.6 mm)
+  foot_screw = hole(foot.top, at: [[103 mm, 64 mm]], d: 5.5 mm)
+  frame motor_face = place(origin: [83 mm, 120 mm, 684 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Glass frame" {
+  material "1018 steel"
+  color "#33424a"
+  made by laser then coat
+  sketch face on xz(230.2 mm) { ring = rect(310 mm, 310 mm, center: [0, 330 mm], corner: 8 mm) - rect(271 mm, 271 mm, center: [0, 330 mm]) }
+  spacer = extrude(face, 4.3 mm)
+  sketch lip on xz(234.5 mm) { ring = rect(310 mm, 310 mm, center: [0, 330 mm], corner: 8 mm) - rect(240 mm, 240 mm, center: [0, 330 mm]) }
+  front_lip = extrude(lip, 2 mm)
+  // Two lugs hold the door's hinge pin.
+  sketch lug_plan on xz(234.5 mm) { tabs = rect(18 mm, 8 mm, center: [-161 mm, 465 mm]) + rect(18 mm, 8 mm, center: [-161 mm, 195 mm]) }
+  lugs = extrude(lug_plan, 14 mm)
+  screw_holes = hole(front_lip.front, at: [[-145 mm, 185 mm], [145 mm, 185 mm], [-145 mm, 475 mm], [145 mm, 475 mm]], d: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

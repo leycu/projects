@@ -1,0 +1,15 @@
+partdown 3
+part "Corner leg" {
+  material "1018 steel"
+  color "#4a5a63"
+  made by saw then drill then coat
+  or made by print, material "ASA" (density: 1070 kg/m3)
+  param h = 190 mm in 120..400 mm "Leg height"
+  // An angle that wraps the box corner from outside.
+  sketch plan on xy { outline = polygon([[0, 0], [40 mm, 0], [40 mm, 3 mm], [3 mm, 3 mm], [3 mm, 40 mm], [0, 40 mm]]) }
+  angle = extrude(plan, h)
+  // Two bolts on each side hold the box.
+  side_holes = hole(angle.left, at: [[-22 mm, 130 mm], [-22 mm, 165 mm]], d: 6.5 mm)
+  front_holes = hole(angle.front, at: [[22 mm, 130 mm], [22 mm, 165 mm]], d: 6.5 mm)
+  frame corner = place(origin: [3 mm, 3 mm, 105 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
