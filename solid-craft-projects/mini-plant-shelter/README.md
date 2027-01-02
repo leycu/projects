@@ -77,5 +77,5 @@ Simulated for a typical PETG print at 40 °C (clips 50 °C), not measured. Goal:
 - This version is not made for hard knocks. The earlier heavy versions, made for a 10 kg knock, are in this folder's git history.
 - Not tested: how firmly the cable ties hold, drops and frost.
 - Clip version 3, simulated on a bare 12.7 mm stick: about 30 N squeeze on each side (the first clip had none by design), about 23 N to push on, about 130 N to force off without the tab, 1.4% stretch against a 2.5% limit. With 0.6 mm of folded plastic: about 38 N a side and 27 N to push on.
-- Version 2, pushed on from above, was never recommended for printing: its inside leg crossed the roof sheet and its hooks missed the stick once the sides sprang open.
+- Version 2, pushed on from above, was withdrawn, so do not print it: its inside leg crossed the roof sheet and its hooks missed the stick once the sides sprang open.
 - The squeeze fades as the plastic settles, to very roughly a third after a month at 50 °C. How hard the cover must be pulled before it slips was not simulated.
